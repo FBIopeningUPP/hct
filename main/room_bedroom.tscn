@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cjbi2s5sradnu"]
+
+[node name="RoomBedroom" type="Node2D" unique_id=1123073020]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=731810595]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=390868928]
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1304539151]

@@ -1,0 +1,201 @@
+[gd_scene load_steps=9 format=3 uid="uid://cj0dl3u87pc6n"]
+
+[ext_resource type="Theme" uid="uid://b826k6lvqtor5" path="res://assets/ui/generic_dark/gdp_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/top_bar.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/generic_dark/icons/shaded/clock_shaded.tres" id="4_clock"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0.105882, 0.113725, 0.137255, 1)
+border_width_bottom = 2
+border_color = Color(0.215686, 0.231373, 0.278431, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.160784, 0.172549, 0.211765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.290196, 0.313725, 0.384314, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.211765, 0.227451, 0.282353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.419608, 0.458824, 0.580392, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.12549, 0.137255, 0.172549, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.478431, 0.635294, 0.968627, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_speed"]
+
+[node name="TopBar" type="PanelContainer" unique_id=1801258548]
+custom_minimum_size = Vector2(0, 44)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme = ExtResource("1_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+script = ExtResource("2_script")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=669771146]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1261194205]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CashLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1763599853]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.92, 0.55, 1)
+theme_override_font_sizes/font_size = 12
+text = "$150"
+vertical_alignment = 1
+
+[node name="CloutLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=117440196]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Clout: 0"
+vertical_alignment = 1
+
+[node name="CommunityLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2077647338]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "Vibe: 80%"
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=151009996]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "Lv.1 Desk Rat"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer" unique_id=2055264867]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=62403437]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ClockIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/TimeBox" unique_id=1942100002]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DayLabel" type="Label" parent="MarginContainer/HBoxContainer/TimeBox" unique_id=295674650]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "W1 · Mon"
+vertical_alignment = 1
+
+[node name="DayProgress" type="ProgressBar" parent="MarginContainer/HBoxContainer/TimeBox" unique_id=132645169]
+custom_minimum_size = Vector2(80, 14)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+show_percentage = false
+
+[node name="SpeedBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1544732944]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BtnPause" type="Button" parent="MarginContainer/HBoxContainer/SpeedBox" unique_id=631961448]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_speed")
+text = "||"
+
+[node name="Btn1x" type="Button" parent="MarginContainer/HBoxContainer/SpeedBox" unique_id=451238867]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_speed")
+text = "1x"
+
+[node name="Btn2x" type="Button" parent="MarginContainer/HBoxContainer/SpeedBox" unique_id=413919937]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_speed")
+text = "2x"
+
+[node name="Btn4x" type="Button" parent="MarginContainer/HBoxContainer/SpeedBox" unique_id=1655712894]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_speed")
+text = "4x"
+
+[node name="BtnTeam" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1894022263]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "Team (1)"
