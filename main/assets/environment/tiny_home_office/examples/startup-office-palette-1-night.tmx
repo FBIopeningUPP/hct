@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" orientation="orthogonal" renderorder="right-down" width="15" height="9" tilewidth="16" tileheight="16" backgroundcolor="#12121a" nextlayerid="11" nextobjectid="34">
+<tileset firstgid="1" source="../palette-1/night/tilesets/edges-floor-parquet.tsx"/>
+<tileset firstgid="4" source="../palette-1/night/tilesets/floor-parquet.tsx"/>
+<tileset firstgid="5" source="../palette-1/night/tilesets/floor-shadow-angled.tsx"/>
+<tileset firstgid="7" source="../palette-1/night/tilesets/floor-shadow-angled-right.tsx"/>
+<tileset firstgid="9" source="../palette-1/night/tilesets/floor-shadow.tsx"/>
+<tileset firstgid="12" source="../palette-1/night/tilesets/wall-face-pegboard.tsx"/>
+<tileset firstgid="21" source="../palette-1/night/tilesets/wall-side-pegboard.tsx"/>
+<tileset firstgid="31" source="../palette-1/night/tilesets/wall-cap.tsx"/>
+<tileset firstgid="46" source="../lights/lights.tsx"/>
+<tileset firstgid="115" source="../palette-1/night/tilesets/furniture.tsx"/>
+<tileset firstgid="437" source="../palette-1/night/tilesets/shadows.tsx"/>
+<layer id="1" name="Background" width="15" height="9">
+<data encoding="csv">
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+</data>
+</layer>
+<layer id="2" name="Floor" width="15" height="9">
+<data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,4,4,4,4,4,4,4,4,4,4,4,4,4,0,
+0,4,4,4,4,4,4,4,4,4,4,4,4,4,0,
+0,4,4,4,4,4,4,4,4,4,4,4,4,4,0,
+0,4,4,4,4,4,4,4,4,4,4,4,4,4,0,
+0,1,1,1,1,1,1,1,1,1,1,1,1,1,0
+</data>
+</layer>
+<layer id="3" name="Floor shadows" width="15" height="9">
+<data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,6,9,9,9,9,9,9,9,9,9,9,9,8,0,
+0,5,0,0,0,0,0,0,0,0,0,0,0,7,0,
+0,5,0,0,0,0,0,0,0,0,0,0,0,7,0,
+0,5,0,0,0,0,0,0,0,0,0,0,0,7,0,
+0,5,0,0,0,0,0,0,0,0,0,0,0,7,0
+</data>
+</layer>
+<layer id="4" name="Walls" width="15" height="9">
+<data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+21,13,13,13,13,13,13,13,13,13,13,13,13,13,26,
+22,16,16,16,16,16,16,16,16,16,16,16,16,16,27,
+23,19,19,19,19,19,19,19,19,19,19,19,19,19,28,
+24,0,0,0,0,0,0,0,0,0,0,0,0,0,29,
+24,0,0,0,0,0,0,0,0,0,0,0,0,0,29,
+24,0,0,0,0,0,0,0,0,0,0,0,0,0,29,
+24,0,0,0,0,0,0,0,0,0,0,0,0,0,29,
+25,0,0,0,0,0,0,0,0,0,0,0,0,0,30
+</data>
+</layer>
+<layer id="5" name="Door" width="15" height="9">
+<data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+</layer>
+<objectgroup id="6" name="Door openings" draworder="index">
+<object id="1" name="Door opening" gid="2" x="202" y="24" width="13" height="40"/>
+</objectgroup>
+<objectgroup id="7" name="Moonlight" draworder="index">
+
+</objectgroup>
+<objectgroup id="8" name="Shadows" draworder="index">
+<object id="25" name="shadow-40x10" gid="443" x="32" y="69" width="40" height="10"/>
+<object id="26" name="shadow-56x12" gid="445" x="96" y="68" width="56" height="12"/>
+<object id="27" name="shadow-20x8" gid="440" x="150" y="70" width="20" height="8"/>
+<object id="28" name="shadow-20x8" gid="440" x="168" y="70" width="20" height="8"/>
+<object id="29" name="shadow-20x8" gid="440" x="98" y="100" width="20" height="8"/>
+<object id="30" name="shadow-40x10" gid="443" x="89" y="111" width="40" height="10"/>
+<object id="31" name="shadow-56x12" gid="445" x="139" y="129" width="56" height="12"/>
+<object id="32" name="shadow-16x6" gid="439" x="129" y="116" width="16" height="6"/>
+<object id="33" name="shadow-20x8" gid="440" x="42" y="86" width="20" height="8"/>
+</objectgroup>
+<objectgroup id="9" name="Furniture" draworder="index">
+<object id="2" name="pendant-lamp-glow-night" type="light" gid="65" x="36" y="14" width="38" height="38"/>
+<object id="3" name="pendant-lamp-on" gid="234" x="48" y="16" width="15" height="18"/>
+<object id="4" name="whiteboard" gid="282" x="108" y="24" width="28" height="16"/>
+<object id="5" name="calendar" gid="127" x="68" y="25" width="15" height="19"/>
+<object id="6" name="light-switch-on" gid="197" x="184" y="44" width="7" height="11"/>
+<object id="7" name="wall-outlet" gid="275" x="88" y="54" width="7" height="11"/>
+<object id="8" name="standing-desk" gid="259" x="36" y="50" width="32" height="24"/>
+<object id="9" name="cabinet-low" gid="122" x="100" y="50" width="48" height="24"/>
+<object id="10" name="filing-cabinet" gid="164" x="152" y="42" width="16" height="32"/>
+<object id="11" name="desk-drawers-drawer-open" gid="137" x="170" y="58" width="16" height="16"/>
+<object id="12" name="desk-plant" gid="150" x="24" y="58" width="12" height="16"/>
+<object id="13" name="printer" gid="238" x="104" y="42" width="18" height="14"/>
+<object id="14" name="tray-inbox" gid="269" x="126" y="43" width="17" height="13"/>
+<object id="15" name="door-open" gid="158" x="196" y="21" width="22" height="59"/>
+<object id="16" name="office-chair-back" gid="222" x="44" y="64" width="16" height="26"/>
+<object id="17" name="office-chair" gid="221" x="100" y="78" width="16" height="26"/>
+<object id="18" name="desk-back" gid="134" x="92" y="92" width="32" height="24"/>
+<object id="19" name="trash-bin" gid="268" x="130" y="104" width="13" height="15"/>
+<object id="20" name="sofa-three-seater-back" gid="252" x="140" y="110" width="54" height="25"/>
+<object id="21" name="laptop-glow-night" type="light" gid="49" x="30" y="36" width="30" height="20"/>
+<object id="22" name="laptop-on" gid="188" x="37" y="42" width="16" height="13"/>
+<object id="23" name="notebook" gid="220" x="53" y="47" width="15" height="10"/>
+<object id="24" name="monitor-back" gid="199" x="99" y="84" width="18" height="17"/>
+</objectgroup>
+<layer id="10" name="Wall caps" width="15" height="9">
+<data encoding="csv">
+33,31,31,31,31,31,31,31,31,31,31,31,31,31,34,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+32,0,0,0,0,0,0,0,0,0,0,0,0,0,32,
+35,31,31,31,31,31,31,31,31,31,31,31,31,31,36
+</data>
+</layer>
+</map>

@@ -1,0 +1,19 @@
+LICENSE - Tiny Home Office by Junnolu
+
+By downloading or purchasing this pack you get a license to use its assets as described below.
+
+YOU CAN
+- Use the assets in personal and commercial projects (games, apps, videos, streams and similar), as many as you want.
+- Edit, recolor and modify the assets to fit your project.
+
+YOU CANNOT
+- Resell, share or redistribute the assets, on their own or modified, in any form. This includes other asset packs,
+  tilesets, templates, sprite collections and game-making kits.
+- Claim the assets as your own work.
+- Use the assets to train artificial intelligence or machine learning models.
+- Use the assets in NFTs or other blockchain-based products.
+
+CREDIT
+Credit is not required, but it is appreciated: "Art by Junnolu".
+
+The assets are provided "as is", without warranty of any kind.

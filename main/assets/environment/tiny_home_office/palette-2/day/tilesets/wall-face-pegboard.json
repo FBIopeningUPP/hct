@@ -1,0 +1,106 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "wall-face-pegboard",
+  "image": "wall-face-pegboard.png",
+  "imagewidth": 48,
+  "imageheight": 48,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "columns": 3,
+  "tilecount": 9,
+  "margin": 0,
+  "spacing": 0,
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-top-left"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-top"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-top-right"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-left"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-mid"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-right"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-bottom-left"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-bottom"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall-face-pegboard-bottom-right"
+        }
+      ]
+    }
+  ]
+}

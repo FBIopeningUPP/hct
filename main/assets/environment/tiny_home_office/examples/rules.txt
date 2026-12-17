@@ -1,0 +1,12 @@
+[*l-shaped-room-palette-1.tmx]
+automapping/palette-1-day-floor-parquet-wall.tmx
+[*l-shaped-room-palette-1-night.tmx]
+automapping/palette-1-night-floor-parquet-wall.tmx
+[*l-shaped-room-palette-2.tmx]
+automapping/palette-2-day-floor-parquet-wall.tmx
+[*l-shaped-room-palette-2-night.tmx]
+automapping/palette-2-night-floor-parquet-wall.tmx
+[*l-shaped-room-palette-3.tmx]
+automapping/palette-3-day-floor-parquet-wall.tmx
+[*l-shaped-room-palette-3-night.tmx]
+automapping/palette-3-night-floor-parquet-wall.tmx

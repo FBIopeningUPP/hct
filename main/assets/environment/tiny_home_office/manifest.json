@@ -1,0 +1,1912 @@
+{
+  "pack": "tiny-home-office",
+  "name": "Tiny Home Office",
+  "version": "1.1.0",
+  "author": "Junnolu",
+  "gridSize": 16,
+  "palettes": [
+    1,
+    2,
+    3
+  ],
+  "modes": [
+    "day",
+    "night"
+  ],
+  "folders": [
+    "palette-1/day/",
+    "palette-1/night/",
+    "palette-2/day/",
+    "palette-2/night/",
+    "palette-3/day/",
+    "palette-3/night/"
+  ],
+  "atlas": {
+    "image": "atlas/objects.png",
+    "json": "atlas/objects.json",
+    "width": 256,
+    "height": 400,
+    "count": 190
+  },
+  "sprites": [
+    {
+      "id": "books-stack",
+      "file": "sprites/books-stack.png",
+      "width": 16,
+      "height": 14
+    },
+    {
+      "id": "books-stack-side",
+      "file": "sprites/books-stack-side.png",
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "books-stack-side-flip",
+      "file": "sprites/books-stack-side-flip.png",
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "bookshelf",
+      "file": "sprites/bookshelf.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "bookshelf-empty",
+      "file": "sprites/bookshelf-empty.png",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "id": "bookshelf-side",
+      "file": "sprites/bookshelf-side.png",
+      "width": 10,
+      "height": 59
+    },
+    {
+      "id": "bookshelf-side-flip",
+      "file": "sprites/bookshelf-side-flip.png",
+      "width": 10,
+      "height": 59
+    },
+    {
+      "id": "cabinet-low",
+      "file": "sprites/cabinet-low.png",
+      "width": 48,
+      "height": 24
+    },
+    {
+      "id": "cabinet-low-door-open",
+      "file": "sprites/cabinet-low-door-open.png",
+      "width": 52,
+      "height": 24
+    },
+    {
+      "id": "cabinet-low-drawer-open",
+      "file": "sprites/cabinet-low-drawer-open.png",
+      "width": 48,
+      "height": 24
+    },
+    {
+      "id": "cabinet-low-side",
+      "file": "sprites/cabinet-low-side.png",
+      "width": 14,
+      "height": 41
+    },
+    {
+      "id": "cabinet-low-side-flip",
+      "file": "sprites/cabinet-low-side-flip.png",
+      "width": 14,
+      "height": 41
+    },
+    {
+      "id": "calendar",
+      "file": "sprites/calendar.png",
+      "width": 15,
+      "height": 19
+    },
+    {
+      "id": "calendar-side",
+      "file": "sprites/calendar-side.png",
+      "width": 6,
+      "height": 22
+    },
+    {
+      "id": "calendar-side-flip",
+      "file": "sprites/calendar-side-flip.png",
+      "width": 6,
+      "height": 22
+    },
+    {
+      "id": "cork-board",
+      "file": "sprites/cork-board.png",
+      "width": 24,
+      "height": 17
+    },
+    {
+      "id": "cork-board-side",
+      "file": "sprites/cork-board-side.png",
+      "width": 6,
+      "height": 20
+    },
+    {
+      "id": "cork-board-side-flip",
+      "file": "sprites/cork-board-side-flip.png",
+      "width": 6,
+      "height": 20
+    },
+    {
+      "id": "desk",
+      "file": "sprites/desk.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "desk-back",
+      "file": "sprites/desk-back.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "desk-drawer-open",
+      "file": "sprites/desk-drawer-open.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "desk-drawers",
+      "file": "sprites/desk-drawers.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "desk-drawers-drawer-open",
+      "file": "sprites/desk-drawers-drawer-open.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "desk-drawers-side",
+      "file": "sprites/desk-drawers-side.png",
+      "width": 10,
+      "height": 19
+    },
+    {
+      "id": "desk-drawers-side-flip",
+      "file": "sprites/desk-drawers-side-flip.png",
+      "width": 10,
+      "height": 19
+    },
+    {
+      "id": "desk-fan",
+      "file": "sprites/desk-fan.png",
+      "width": 13,
+      "height": 16
+    },
+    {
+      "id": "desk-fan-side",
+      "file": "sprites/desk-fan-side.png",
+      "width": 11,
+      "height": 18
+    },
+    {
+      "id": "desk-fan-side-flip",
+      "file": "sprites/desk-fan-side-flip.png",
+      "width": 11,
+      "height": 18
+    },
+    {
+      "id": "desk-l",
+      "file": "sprites/desk-l.png",
+      "width": 48,
+      "height": 40
+    },
+    {
+      "id": "desk-l-drawer-open",
+      "file": "sprites/desk-l-drawer-open.png",
+      "width": 48,
+      "height": 40
+    },
+    {
+      "id": "desk-lamp",
+      "file": "sprites/desk-lamp.png",
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "desk-lamp-on",
+      "file": "sprites/desk-lamp-on.png",
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "desk-lamp-side",
+      "file": "sprites/desk-lamp-side.png",
+      "width": 10,
+      "height": 16
+    },
+    {
+      "id": "desk-lamp-side-flip",
+      "file": "sprites/desk-lamp-side-flip.png",
+      "width": 10,
+      "height": 16
+    },
+    {
+      "id": "desk-lamp-side-on",
+      "file": "sprites/desk-lamp-side-on.png",
+      "width": 10,
+      "height": 16
+    },
+    {
+      "id": "desk-plant",
+      "file": "sprites/desk-plant.png",
+      "width": 12,
+      "height": 16
+    },
+    {
+      "id": "desk-side",
+      "file": "sprites/desk-side.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "desk-side-flip",
+      "file": "sprites/desk-side-flip.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "desk-speakers",
+      "file": "sprites/desk-speakers.png",
+      "width": 17,
+      "height": 11
+    },
+    {
+      "id": "desk-speakers-side",
+      "file": "sprites/desk-speakers-side.png",
+      "width": 7,
+      "height": 17
+    },
+    {
+      "id": "desk-speakers-side-flip",
+      "file": "sprites/desk-speakers-side-flip.png",
+      "width": 7,
+      "height": 17
+    },
+    {
+      "id": "door",
+      "file": "sprites/door.png",
+      "width": 22,
+      "height": 43
+    },
+    {
+      "id": "door-frame",
+      "file": "sprites/door-frame.png",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "door-open",
+      "file": "sprites/door-open.png",
+      "width": 22,
+      "height": 59
+    },
+    {
+      "id": "door-open-side",
+      "file": "sprites/door-open-side.png",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "door-open-side-flip",
+      "file": "sprites/door-open-side-flip.png",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "door-side",
+      "file": "sprites/door-side.png",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "door-side-flip",
+      "file": "sprites/door-side-flip.png",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "drawing-tablet",
+      "file": "sprites/drawing-tablet.png",
+      "width": 18,
+      "height": 10
+    },
+    {
+      "id": "filing-cabinet",
+      "file": "sprites/filing-cabinet.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "filing-cabinet-drawer-open",
+      "file": "sprites/filing-cabinet-drawer-open.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "filing-cabinet-side",
+      "file": "sprites/filing-cabinet-side.png",
+      "width": 10,
+      "height": 35
+    },
+    {
+      "id": "filing-cabinet-side-flip",
+      "file": "sprites/filing-cabinet-side-flip.png",
+      "width": 10,
+      "height": 35
+    },
+    {
+      "id": "framed-diploma",
+      "file": "sprites/framed-diploma.png",
+      "width": 20,
+      "height": 16
+    },
+    {
+      "id": "framed-diploma-side",
+      "file": "sprites/framed-diploma-side.png",
+      "width": 6,
+      "height": 19
+    },
+    {
+      "id": "framed-diploma-side-flip",
+      "file": "sprites/framed-diploma-side-flip.png",
+      "width": 6,
+      "height": 19
+    },
+    {
+      "id": "gaming-chair",
+      "file": "sprites/gaming-chair.png",
+      "width": 18,
+      "height": 30
+    },
+    {
+      "id": "gaming-chair-back",
+      "file": "sprites/gaming-chair-back.png",
+      "width": 18,
+      "height": 30
+    },
+    {
+      "id": "gaming-chair-side",
+      "file": "sprites/gaming-chair-side.png",
+      "width": 16,
+      "height": 30
+    },
+    {
+      "id": "gaming-chair-side-flip",
+      "file": "sprites/gaming-chair-side-flip.png",
+      "width": 16,
+      "height": 30
+    },
+    {
+      "id": "globe",
+      "file": "sprites/globe.png",
+      "width": 14,
+      "height": 17
+    },
+    {
+      "id": "headphones-stand",
+      "file": "sprites/headphones-stand.png",
+      "width": 13,
+      "height": 16
+    },
+    {
+      "id": "headphones-stand-side",
+      "file": "sprites/headphones-stand-side.png",
+      "width": 9,
+      "height": 17
+    },
+    {
+      "id": "headphones-stand-side-flip",
+      "file": "sprites/headphones-stand-side-flip.png",
+      "width": 9,
+      "height": 17
+    },
+    {
+      "id": "keyboard-mouse",
+      "file": "sprites/keyboard-mouse.png",
+      "width": 22,
+      "height": 7
+    },
+    {
+      "id": "keyboard-mouse-compact",
+      "file": "sprites/keyboard-mouse-compact.png",
+      "width": 18,
+      "height": 5
+    },
+    {
+      "id": "keyboard-mouse-compact-side",
+      "file": "sprites/keyboard-mouse-compact-side.png",
+      "width": 6,
+      "height": 13
+    },
+    {
+      "id": "keyboard-mouse-compact-side-flip",
+      "file": "sprites/keyboard-mouse-compact-side-flip.png",
+      "width": 6,
+      "height": 13
+    },
+    {
+      "id": "keyboard-mouse-side",
+      "file": "sprites/keyboard-mouse-side.png",
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "keyboard-mouse-side-flip",
+      "file": "sprites/keyboard-mouse-side-flip.png",
+      "width": 10,
+      "height": 14
+    },
+    {
+      "id": "laptop",
+      "file": "sprites/laptop.png",
+      "width": 16,
+      "height": 13
+    },
+    {
+      "id": "laptop-back",
+      "file": "sprites/laptop-back.png",
+      "width": 16,
+      "height": 13
+    },
+    {
+      "id": "laptop-closed",
+      "file": "sprites/laptop-closed.png",
+      "width": 16,
+      "height": 6
+    },
+    {
+      "id": "laptop-on",
+      "file": "sprites/laptop-on.png",
+      "width": 16,
+      "height": 13
+    },
+    {
+      "id": "laptop-side",
+      "file": "sprites/laptop-side.png",
+      "width": 11,
+      "height": 17
+    },
+    {
+      "id": "laptop-side-flip",
+      "file": "sprites/laptop-side-flip.png",
+      "width": 11,
+      "height": 17
+    },
+    {
+      "id": "led-strip",
+      "file": "sprites/led-strip.png",
+      "width": 42,
+      "height": 5
+    },
+    {
+      "id": "led-strip-on",
+      "file": "sprites/led-strip-on.png",
+      "width": 42,
+      "height": 5
+    },
+    {
+      "id": "led-strip-side",
+      "file": "sprites/led-strip-side.png",
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "led-strip-side-flip",
+      "file": "sprites/led-strip-side-flip.png",
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "led-strip-side-on",
+      "file": "sprites/led-strip-side-on.png",
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "light-switch",
+      "file": "sprites/light-switch.png",
+      "width": 7,
+      "height": 11
+    },
+    {
+      "id": "light-switch-on",
+      "file": "sprites/light-switch-on.png",
+      "width": 7,
+      "height": 11
+    },
+    {
+      "id": "monitor",
+      "file": "sprites/monitor.png",
+      "width": 18,
+      "height": 17
+    },
+    {
+      "id": "monitor-back",
+      "file": "sprites/monitor-back.png",
+      "width": 18,
+      "height": 17
+    },
+    {
+      "id": "monitor-compact",
+      "file": "sprites/monitor-compact.png",
+      "width": 18,
+      "height": 15
+    },
+    {
+      "id": "monitor-compact-back",
+      "file": "sprites/monitor-compact-back.png",
+      "width": 18,
+      "height": 15
+    },
+    {
+      "id": "monitor-compact-on",
+      "file": "sprites/monitor-compact-on.png",
+      "width": 18,
+      "height": 15
+    },
+    {
+      "id": "monitor-compact-side",
+      "file": "sprites/monitor-compact-side.png",
+      "width": 10,
+      "height": 24
+    },
+    {
+      "id": "monitor-compact-side-flip",
+      "file": "sprites/monitor-compact-side-flip.png",
+      "width": 10,
+      "height": 24
+    },
+    {
+      "id": "monitor-on",
+      "file": "sprites/monitor-on.png",
+      "width": 18,
+      "height": 17
+    },
+    {
+      "id": "monitor-side",
+      "file": "sprites/monitor-side.png",
+      "width": 10,
+      "height": 27
+    },
+    {
+      "id": "monitor-side-flip",
+      "file": "sprites/monitor-side-flip.png",
+      "width": 10,
+      "height": 27
+    },
+    {
+      "id": "monitor-wide",
+      "file": "sprites/monitor-wide.png",
+      "width": 28,
+      "height": 15
+    },
+    {
+      "id": "monitor-wide-back",
+      "file": "sprites/monitor-wide-back.png",
+      "width": 28,
+      "height": 15
+    },
+    {
+      "id": "monitor-wide-compact",
+      "file": "sprites/monitor-wide-compact.png",
+      "width": 28,
+      "height": 14
+    },
+    {
+      "id": "monitor-wide-compact-back",
+      "file": "sprites/monitor-wide-compact-back.png",
+      "width": 28,
+      "height": 14
+    },
+    {
+      "id": "monitor-wide-compact-on",
+      "file": "sprites/monitor-wide-compact-on.png",
+      "width": 28,
+      "height": 14
+    },
+    {
+      "id": "monitor-wide-compact-side",
+      "file": "sprites/monitor-wide-compact-side.png",
+      "width": 10,
+      "height": 29
+    },
+    {
+      "id": "monitor-wide-compact-side-flip",
+      "file": "sprites/monitor-wide-compact-side-flip.png",
+      "width": 10,
+      "height": 29
+    },
+    {
+      "id": "monitor-wide-on",
+      "file": "sprites/monitor-wide-on.png",
+      "width": 28,
+      "height": 15
+    },
+    {
+      "id": "monitor-wide-side",
+      "file": "sprites/monitor-wide-side.png",
+      "width": 10,
+      "height": 30
+    },
+    {
+      "id": "monitor-wide-side-flip",
+      "file": "sprites/monitor-wide-side-flip.png",
+      "width": 10,
+      "height": 30
+    },
+    {
+      "id": "mouse-pad",
+      "file": "sprites/mouse-pad.png",
+      "width": 18,
+      "height": 8
+    },
+    {
+      "id": "mug",
+      "file": "sprites/mug.png",
+      "width": 9,
+      "height": 9
+    },
+    {
+      "id": "notebook",
+      "file": "sprites/notebook.png",
+      "width": 15,
+      "height": 10
+    },
+    {
+      "id": "office-chair",
+      "file": "sprites/office-chair.png",
+      "width": 16,
+      "height": 26
+    },
+    {
+      "id": "office-chair-back",
+      "file": "sprites/office-chair-back.png",
+      "width": 16,
+      "height": 26
+    },
+    {
+      "id": "office-chair-side",
+      "file": "sprites/office-chair-side.png",
+      "width": 14,
+      "height": 27
+    },
+    {
+      "id": "office-chair-side-flip",
+      "file": "sprites/office-chair-side-flip.png",
+      "width": 14,
+      "height": 27
+    },
+    {
+      "id": "paper-stack",
+      "file": "sprites/paper-stack.png",
+      "width": 15,
+      "height": 10
+    },
+    {
+      "id": "pc-tower",
+      "file": "sprites/pc-tower.png",
+      "width": 11,
+      "height": 24
+    },
+    {
+      "id": "pc-tower-back",
+      "file": "sprites/pc-tower-back.png",
+      "width": 11,
+      "height": 24
+    },
+    {
+      "id": "pc-tower-on",
+      "file": "sprites/pc-tower-on.png",
+      "width": 11,
+      "height": 24
+    },
+    {
+      "id": "pc-tower-side",
+      "file": "sprites/pc-tower-side.png",
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "pc-tower-side-flip",
+      "file": "sprites/pc-tower-side-flip.png",
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "pc-tower-side-on",
+      "file": "sprites/pc-tower-side-on.png",
+      "width": 16,
+      "height": 22
+    },
+    {
+      "id": "pen-holder",
+      "file": "sprites/pen-holder.png",
+      "width": 9,
+      "height": 14
+    },
+    {
+      "id": "pendant-lamp",
+      "file": "sprites/pendant-lamp.png",
+      "width": 15,
+      "height": 18
+    },
+    {
+      "id": "pendant-lamp-on",
+      "file": "sprites/pendant-lamp-on.png",
+      "width": 15,
+      "height": 18
+    },
+    {
+      "id": "phone-dock",
+      "file": "sprites/phone-dock.png",
+      "width": 8,
+      "height": 11
+    },
+    {
+      "id": "phone-dock-side",
+      "file": "sprites/phone-dock-side.png",
+      "width": 8,
+      "height": 12
+    },
+    {
+      "id": "phone-dock-side-flip",
+      "file": "sprites/phone-dock-side-flip.png",
+      "width": 8,
+      "height": 12
+    },
+    {
+      "id": "printer",
+      "file": "sprites/printer.png",
+      "width": 18,
+      "height": 14
+    },
+    {
+      "id": "printer-side",
+      "file": "sprites/printer-side.png",
+      "width": 13,
+      "height": 18
+    },
+    {
+      "id": "printer-side-flip",
+      "file": "sprites/printer-side-flip.png",
+      "width": 13,
+      "height": 18
+    },
+    {
+      "id": "reading-armchair",
+      "file": "sprites/reading-armchair.png",
+      "width": 24,
+      "height": 25
+    },
+    {
+      "id": "reading-armchair-back",
+      "file": "sprites/reading-armchair-back.png",
+      "width": 24,
+      "height": 25
+    },
+    {
+      "id": "reading-armchair-side",
+      "file": "sprites/reading-armchair-side.png",
+      "width": 18,
+      "height": 33
+    },
+    {
+      "id": "reading-armchair-side-flip",
+      "file": "sprites/reading-armchair-side-flip.png",
+      "width": 18,
+      "height": 33
+    },
+    {
+      "id": "router",
+      "file": "sprites/router.png",
+      "width": 16,
+      "height": 10
+    },
+    {
+      "id": "router-side",
+      "file": "sprites/router-side.png",
+      "width": 8,
+      "height": 15
+    },
+    {
+      "id": "router-side-flip",
+      "file": "sprites/router-side-flip.png",
+      "width": 8,
+      "height": 15
+    },
+    {
+      "id": "side-table",
+      "file": "sprites/side-table.png",
+      "width": 16,
+      "height": 20
+    },
+    {
+      "id": "side-table-side",
+      "file": "sprites/side-table-side.png",
+      "width": 14,
+      "height": 21
+    },
+    {
+      "id": "side-table-side-flip",
+      "file": "sprites/side-table-side-flip.png",
+      "width": 14,
+      "height": 21
+    },
+    {
+      "id": "sofa-three-seater",
+      "file": "sprites/sofa-three-seater.png",
+      "width": 54,
+      "height": 25
+    },
+    {
+      "id": "sofa-three-seater-back",
+      "file": "sprites/sofa-three-seater-back.png",
+      "width": 54,
+      "height": 25
+    },
+    {
+      "id": "sofa-three-seater-side",
+      "file": "sprites/sofa-three-seater-side.png",
+      "width": 18,
+      "height": 44
+    },
+    {
+      "id": "sofa-three-seater-side-flip",
+      "file": "sprites/sofa-three-seater-side-flip.png",
+      "width": 18,
+      "height": 44
+    },
+    {
+      "id": "sofa-two-seater",
+      "file": "sprites/sofa-two-seater.png",
+      "width": 40,
+      "height": 25
+    },
+    {
+      "id": "sofa-two-seater-back",
+      "file": "sprites/sofa-two-seater-back.png",
+      "width": 40,
+      "height": 25
+    },
+    {
+      "id": "sofa-two-seater-side",
+      "file": "sprites/sofa-two-seater-side.png",
+      "width": 18,
+      "height": 37
+    },
+    {
+      "id": "sofa-two-seater-side-flip",
+      "file": "sprites/sofa-two-seater-side-flip.png",
+      "width": 18,
+      "height": 37
+    },
+    {
+      "id": "standing-desk",
+      "file": "sprites/standing-desk.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "standing-desk-back",
+      "file": "sprites/standing-desk-back.png",
+      "width": 32,
+      "height": 24
+    },
+    {
+      "id": "standing-desk-side",
+      "file": "sprites/standing-desk-side.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "standing-desk-side-flip",
+      "file": "sprites/standing-desk-side-flip.png",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "id": "stapler",
+      "file": "sprites/stapler.png",
+      "width": 14,
+      "height": 8
+    },
+    {
+      "id": "stapler-side",
+      "file": "sprites/stapler-side.png",
+      "width": 6,
+      "height": 12
+    },
+    {
+      "id": "stapler-side-flip",
+      "file": "sprites/stapler-side-flip.png",
+      "width": 6,
+      "height": 12
+    },
+    {
+      "id": "sticky-notes",
+      "file": "sprites/sticky-notes.png",
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "succulent",
+      "file": "sprites/succulent.png",
+      "width": 11,
+      "height": 11
+    },
+    {
+      "id": "trash-bin",
+      "file": "sprites/trash-bin.png",
+      "width": 13,
+      "height": 15
+    },
+    {
+      "id": "tray-inbox",
+      "file": "sprites/tray-inbox.png",
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "tray-inbox-side",
+      "file": "sprites/tray-inbox-side.png",
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "tray-inbox-side-flip",
+      "file": "sprites/tray-inbox-side-flip.png",
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": "wall-clock",
+      "file": "sprites/wall-clock.png",
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "wall-clock-side",
+      "file": "sprites/wall-clock-side.png",
+      "width": 6,
+      "height": 15
+    },
+    {
+      "id": "wall-clock-side-flip",
+      "file": "sprites/wall-clock-side-flip.png",
+      "width": 6,
+      "height": 15
+    },
+    {
+      "id": "wall-outlet",
+      "file": "sprites/wall-outlet.png",
+      "width": 7,
+      "height": 11
+    },
+    {
+      "id": "wall-shelf",
+      "file": "sprites/wall-shelf.png",
+      "width": 22,
+      "height": 8
+    },
+    {
+      "id": "wall-shelf-side",
+      "file": "sprites/wall-shelf-side.png",
+      "width": 6,
+      "height": 16
+    },
+    {
+      "id": "wall-shelf-side-flip",
+      "file": "sprites/wall-shelf-side-flip.png",
+      "width": 6,
+      "height": 16
+    },
+    {
+      "id": "webcam",
+      "file": "sprites/webcam.png",
+      "width": 9,
+      "height": 7
+    },
+    {
+      "id": "webcam-side",
+      "file": "sprites/webcam-side.png",
+      "width": 7,
+      "height": 8
+    },
+    {
+      "id": "webcam-side-flip",
+      "file": "sprites/webcam-side-flip.png",
+      "width": 7,
+      "height": 8
+    },
+    {
+      "id": "whiteboard",
+      "file": "sprites/whiteboard.png",
+      "width": 28,
+      "height": 16
+    },
+    {
+      "id": "whiteboard-side",
+      "file": "sprites/whiteboard-side.png",
+      "width": 6,
+      "height": 19
+    },
+    {
+      "id": "whiteboard-side-flip",
+      "file": "sprites/whiteboard-side-flip.png",
+      "width": 6,
+      "height": 19
+    },
+    {
+      "id": "window",
+      "file": "sprites/window.png",
+      "width": 26,
+      "height": 27
+    },
+    {
+      "id": "window-curtains",
+      "file": "sprites/window-curtains.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-curtains-closed",
+      "file": "sprites/window-curtains-closed.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-curtains-closed-night",
+      "file": "sprites/window-curtains-closed-night.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-curtains-night",
+      "file": "sprites/window-curtains-night.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-curtains-night-moon",
+      "file": "sprites/window-curtains-night-moon.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-curtains-night-stars",
+      "file": "sprites/window-curtains-night-stars.png",
+      "width": 34,
+      "height": 32
+    },
+    {
+      "id": "window-night",
+      "file": "sprites/window-night.png",
+      "width": 26,
+      "height": 27
+    },
+    {
+      "id": "window-night-moon",
+      "file": "sprites/window-night-moon.png",
+      "width": 26,
+      "height": 27
+    },
+    {
+      "id": "window-night-stars",
+      "file": "sprites/window-night-stars.png",
+      "width": 26,
+      "height": 27
+    },
+    {
+      "id": "shadow-8x4",
+      "file": "sprites/shadow-8x4.png",
+      "width": 8,
+      "height": 4,
+      "shadow": true
+    },
+    {
+      "id": "shadow-12x6",
+      "file": "sprites/shadow-12x6.png",
+      "width": 12,
+      "height": 6,
+      "shadow": true
+    },
+    {
+      "id": "shadow-16x6",
+      "file": "sprites/shadow-16x6.png",
+      "width": 16,
+      "height": 6,
+      "shadow": true
+    },
+    {
+      "id": "shadow-20x8",
+      "file": "sprites/shadow-20x8.png",
+      "width": 20,
+      "height": 8,
+      "shadow": true
+    },
+    {
+      "id": "shadow-24x8",
+      "file": "sprites/shadow-24x8.png",
+      "width": 24,
+      "height": 8,
+      "shadow": true
+    },
+    {
+      "id": "shadow-32x10",
+      "file": "sprites/shadow-32x10.png",
+      "width": 32,
+      "height": 10,
+      "shadow": true
+    },
+    {
+      "id": "shadow-40x10",
+      "file": "sprites/shadow-40x10.png",
+      "width": 40,
+      "height": 10,
+      "shadow": true
+    },
+    {
+      "id": "shadow-48x12",
+      "file": "sprites/shadow-48x12.png",
+      "width": 48,
+      "height": 12,
+      "shadow": true
+    },
+    {
+      "id": "shadow-56x12",
+      "file": "sprites/shadow-56x12.png",
+      "width": 56,
+      "height": 12,
+      "shadow": true
+    },
+    {
+      "id": "shadow-64x14",
+      "file": "sprites/shadow-64x14.png",
+      "width": 64,
+      "height": 14,
+      "shadow": true
+    }
+  ],
+  "tilesets": [
+    {
+      "id": "floor-carpet-tiles",
+      "name": "floor-carpet-tiles",
+      "image": "tilesets/floor-carpet-tiles.png",
+      "json": "tilesets/floor-carpet-tiles.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/floor-carpet-tiles.png"
+      ]
+    },
+    {
+      "id": "floor-parquet",
+      "name": "floor-parquet",
+      "image": "tilesets/floor-parquet.png",
+      "json": "tilesets/floor-parquet.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/floor-parquet.png"
+      ]
+    },
+    {
+      "id": "floor-shadow",
+      "name": "floor-shadow",
+      "image": "tilesets/floor-shadow.png",
+      "json": "tilesets/floor-shadow.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/floor-shadow-top.png",
+        "tiles/floor-shadow-left.png",
+        "tiles/floor-shadow-top-left.png"
+      ]
+    },
+    {
+      "id": "floor-shadow-angled",
+      "name": "floor-shadow-angled",
+      "image": "tilesets/floor-shadow-angled.png",
+      "json": "tilesets/floor-shadow-angled.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/floor-shadow-left-angled.png",
+        "tiles/floor-shadow-top-left-angled.png"
+      ]
+    },
+    {
+      "id": "wall-cap",
+      "name": "wall-cap",
+      "image": "tilesets/wall-cap.png",
+      "json": "tilesets/wall-cap.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-cap-h.png",
+        "tiles/wall-cap-v.png",
+        "tiles/wall-cap-corner-tl.png",
+        "tiles/wall-cap-corner-tr.png",
+        "tiles/wall-cap-corner-bl.png",
+        "tiles/wall-cap-corner-br.png",
+        "tiles/wall-cap-t-up.png",
+        "tiles/wall-cap-t-down.png",
+        "tiles/wall-cap-t-left.png",
+        "tiles/wall-cap-t-right.png",
+        "tiles/wall-cap-cross.png",
+        "tiles/wall-cap-end-left.png",
+        "tiles/wall-cap-end-right.png",
+        "tiles/wall-cap-end-top.png",
+        "tiles/wall-cap-end-bottom.png"
+      ]
+    },
+    {
+      "id": "wall-face",
+      "name": "wall-face",
+      "image": "tilesets/wall-face.png",
+      "json": "tilesets/wall-face.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-top-left.png",
+        "tiles/wall-face-top.png",
+        "tiles/wall-face-top-right.png",
+        "tiles/wall-face-left.png",
+        "tiles/wall-face-mid.png",
+        "tiles/wall-face-right.png",
+        "tiles/wall-face-bottom-left.png",
+        "tiles/wall-face-bottom.png",
+        "tiles/wall-face-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-face-pegboard",
+      "name": "wall-face-pegboard",
+      "image": "tilesets/wall-face-pegboard.png",
+      "json": "tilesets/wall-face-pegboard.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-pegboard-top-left.png",
+        "tiles/wall-face-pegboard-top.png",
+        "tiles/wall-face-pegboard-top-right.png",
+        "tiles/wall-face-pegboard-left.png",
+        "tiles/wall-face-pegboard-mid.png",
+        "tiles/wall-face-pegboard-right.png",
+        "tiles/wall-face-pegboard-bottom-left.png",
+        "tiles/wall-face-pegboard-bottom.png",
+        "tiles/wall-face-pegboard-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-face-slats",
+      "name": "wall-face-slats",
+      "image": "tilesets/wall-face-slats.png",
+      "json": "tilesets/wall-face-slats.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-slats-top-left.png",
+        "tiles/wall-face-slats-top.png",
+        "tiles/wall-face-slats-top-right.png",
+        "tiles/wall-face-slats-left.png",
+        "tiles/wall-face-slats-mid.png",
+        "tiles/wall-face-slats-right.png",
+        "tiles/wall-face-slats-bottom-left.png",
+        "tiles/wall-face-slats-bottom.png",
+        "tiles/wall-face-slats-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-face-two-tone",
+      "name": "wall-face-two-tone",
+      "image": "tilesets/wall-face-two-tone.png",
+      "json": "tilesets/wall-face-two-tone.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-two-tone-top-left.png",
+        "tiles/wall-face-two-tone-top.png",
+        "tiles/wall-face-two-tone-top-right.png",
+        "tiles/wall-face-two-tone-left.png",
+        "tiles/wall-face-two-tone-mid.png",
+        "tiles/wall-face-two-tone-right.png",
+        "tiles/wall-face-two-tone-bottom-left.png",
+        "tiles/wall-face-two-tone-bottom.png",
+        "tiles/wall-face-two-tone-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "name": "wall-side",
+      "image": "tilesets/wall-side.png",
+      "json": "tilesets/wall-side.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-top-corner-left.png",
+        "tiles/wall-face-mid-corner-left.png",
+        "tiles/wall-face-bottom-corner-left.png",
+        "tiles/wall-side-mid-left.png",
+        "tiles/wall-side-bottom-left.png",
+        "tiles/wall-face-top-corner-right.png",
+        "tiles/wall-face-mid-corner-right.png",
+        "tiles/wall-face-bottom-corner-right.png",
+        "tiles/wall-side-mid-right.png",
+        "tiles/wall-side-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-side-pegboard",
+      "name": "wall-side-pegboard",
+      "image": "tilesets/wall-side-pegboard.png",
+      "json": "tilesets/wall-side-pegboard.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-pegboard-top-corner-left.png",
+        "tiles/wall-face-pegboard-mid-corner-left.png",
+        "tiles/wall-face-pegboard-bottom-corner-left.png",
+        "tiles/wall-side-pegboard-mid-left.png",
+        "tiles/wall-side-pegboard-bottom-left.png",
+        "tiles/wall-face-pegboard-top-corner-right.png",
+        "tiles/wall-face-pegboard-mid-corner-right.png",
+        "tiles/wall-face-pegboard-bottom-corner-right.png",
+        "tiles/wall-side-pegboard-mid-right.png",
+        "tiles/wall-side-pegboard-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-side-slats",
+      "name": "wall-side-slats",
+      "image": "tilesets/wall-side-slats.png",
+      "json": "tilesets/wall-side-slats.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-slats-top-corner-left.png",
+        "tiles/wall-face-slats-mid-corner-left.png",
+        "tiles/wall-face-slats-bottom-corner-left.png",
+        "tiles/wall-side-slats-mid-left.png",
+        "tiles/wall-side-slats-bottom-left.png",
+        "tiles/wall-face-slats-top-corner-right.png",
+        "tiles/wall-face-slats-mid-corner-right.png",
+        "tiles/wall-face-slats-bottom-corner-right.png",
+        "tiles/wall-side-slats-mid-right.png",
+        "tiles/wall-side-slats-bottom-right.png"
+      ]
+    },
+    {
+      "id": "wall-side-two-tone",
+      "name": "wall-side-two-tone",
+      "image": "tilesets/wall-side-two-tone.png",
+      "json": "tilesets/wall-side-two-tone.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/wall-face-two-tone-top-corner-left.png",
+        "tiles/wall-face-two-tone-mid-corner-left.png",
+        "tiles/wall-face-two-tone-bottom-corner-left.png",
+        "tiles/wall-side-two-tone-mid-left.png",
+        "tiles/wall-side-two-tone-bottom-left.png",
+        "tiles/wall-face-two-tone-top-corner-right.png",
+        "tiles/wall-face-two-tone-mid-corner-right.png",
+        "tiles/wall-face-two-tone-bottom-corner-right.png",
+        "tiles/wall-side-two-tone-mid-right.png",
+        "tiles/wall-side-two-tone-bottom-right.png"
+      ]
+    },
+    {
+      "id": "floor-shadow-angled-right",
+      "name": "floor-shadow-angled-right",
+      "image": "tilesets/floor-shadow-angled-right.png",
+      "json": "tilesets/floor-shadow-angled-right.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": [
+        "tiles/shadow-right-angled.png",
+        "tiles/shadow-top-right-angled.png"
+      ]
+    },
+    {
+      "id": "floor-edges-carpet-tiles",
+      "name": "floor-edges-carpet-tiles",
+      "image": "tilesets/floor-edges-carpet-tiles.png",
+      "json": "tilesets/floor-edges-carpet-tiles.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "floor-edges-parquet",
+      "name": "floor-edges-parquet",
+      "image": "tilesets/floor-edges-parquet.png",
+      "json": "tilesets/floor-edges-parquet.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "floor-shadow-shapes",
+      "name": "floor-shadow-shapes",
+      "image": "tilesets/floor-shadow-shapes.png",
+      "json": "tilesets/floor-shadow-shapes.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "tiled-background",
+      "name": "tiled-background",
+      "image": "tilesets/tiled-background.png",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "tiled-edge-floor-carpet-tiles",
+      "name": "tiled-edge-floor-carpet-tiles",
+      "image": "tilesets/tiled-edge-floor-carpet-tiles.png",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "tiled-edge-floor-parquet",
+      "name": "tiled-edge-floor-parquet",
+      "image": "tilesets/tiled-edge-floor-parquet.png",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "tiled-opening",
+      "name": "tiled-opening",
+      "image": "tilesets/tiled-opening.png",
+      "tileWidth": 1,
+      "tileHeight": 1,
+      "tiles": []
+    },
+    {
+      "id": "wall-cap-shapes",
+      "name": "wall-cap-shapes",
+      "image": "tilesets/wall-cap-shapes.png",
+      "json": "tilesets/wall-cap-shapes.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "wall-shapes-pegboard",
+      "name": "wall-shapes-pegboard",
+      "image": "tilesets/wall-shapes-pegboard.png",
+      "json": "tilesets/wall-shapes-pegboard.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "wall-shapes-slats",
+      "name": "wall-shapes-slats",
+      "image": "tilesets/wall-shapes-slats.png",
+      "json": "tilesets/wall-shapes-slats.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "wall-shapes-two-tone",
+      "name": "wall-shapes-two-tone",
+      "image": "tilesets/wall-shapes-two-tone.png",
+      "json": "tilesets/wall-shapes-two-tone.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    },
+    {
+      "id": "wall-shapes",
+      "name": "wall-shapes",
+      "image": "tilesets/wall-shapes.png",
+      "json": "tilesets/wall-shapes.json",
+      "tileWidth": 16,
+      "tileHeight": 16,
+      "tiles": []
+    }
+  ],
+  "lights": [
+    {
+      "id": "desk-lamp-glow",
+      "file": "lights/desk-lamp-glow.png",
+      "width": 30,
+      "height": 22
+    },
+    {
+      "id": "desk-lamp-glow-night",
+      "file": "lights/desk-lamp-glow-night.png",
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "laptop-glow",
+      "file": "lights/laptop-glow.png",
+      "width": 24,
+      "height": 16
+    },
+    {
+      "id": "laptop-glow-night",
+      "file": "lights/laptop-glow-night.png",
+      "width": 30,
+      "height": 20
+    },
+    {
+      "id": "led-strip-glow",
+      "file": "lights/led-strip-glow.png",
+      "width": 50,
+      "height": 13
+    },
+    {
+      "id": "led-strip-glow-night",
+      "file": "lights/led-strip-glow-night.png",
+      "width": 58,
+      "height": 17
+    },
+    {
+      "id": "led-strip-side-glow",
+      "file": "lights/led-strip-side-glow.png",
+      "width": 12,
+      "height": 16
+    },
+    {
+      "id": "led-strip-side-glow-night",
+      "file": "lights/led-strip-side-glow-night.png",
+      "width": 16,
+      "height": 20
+    },
+    {
+      "id": "monitor-compact-glow",
+      "file": "lights/monitor-compact-glow.png",
+      "width": 30,
+      "height": 20
+    },
+    {
+      "id": "monitor-compact-glow-night",
+      "file": "lights/monitor-compact-glow-night.png",
+      "width": 36,
+      "height": 26
+    },
+    {
+      "id": "monitor-glow",
+      "file": "lights/monitor-glow.png",
+      "width": 30,
+      "height": 20
+    },
+    {
+      "id": "monitor-glow-night",
+      "file": "lights/monitor-glow-night.png",
+      "width": 36,
+      "height": 26
+    },
+    {
+      "id": "monitor-wide-compact-glow",
+      "file": "lights/monitor-wide-compact-glow.png",
+      "width": 44,
+      "height": 20
+    },
+    {
+      "id": "monitor-wide-compact-glow-night",
+      "file": "lights/monitor-wide-compact-glow-night.png",
+      "width": 52,
+      "height": 26
+    },
+    {
+      "id": "monitor-wide-glow",
+      "file": "lights/monitor-wide-glow.png",
+      "width": 44,
+      "height": 20
+    },
+    {
+      "id": "monitor-wide-glow-night",
+      "file": "lights/monitor-wide-glow-night.png",
+      "width": 52,
+      "height": 26
+    },
+    {
+      "id": "pc-tower-glow",
+      "file": "lights/pc-tower-glow.png",
+      "width": 23,
+      "height": 30
+    },
+    {
+      "id": "pc-tower-glow-night",
+      "file": "lights/pc-tower-glow-night.png",
+      "width": 29,
+      "height": 36
+    },
+    {
+      "id": "pendant-lamp-glow",
+      "file": "lights/pendant-lamp-glow.png",
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": "pendant-lamp-glow-night",
+      "file": "lights/pendant-lamp-glow-night.png",
+      "width": 38,
+      "height": 38
+    },
+    {
+      "id": "window-moonlight",
+      "file": "lights/window-moonlight.png",
+      "width": 18,
+      "height": 20
+    }
+  ],
+  "animations": [
+    {
+      "id": "desk-fan-side-spin",
+      "base": "desk-fan-side",
+      "name": "spin",
+      "frameCount": 3,
+      "delay": 80,
+      "loop": true,
+      "width": 11,
+      "height": 18,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "desk-fan-spin",
+      "base": "desk-fan",
+      "name": "spin",
+      "frameCount": 3,
+      "delay": 80,
+      "loop": true,
+      "width": 13,
+      "height": 16,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "door-swing",
+      "base": "door",
+      "name": "swing",
+      "frameCount": 5,
+      "delay": 90,
+      "loop": true,
+      "width": 32,
+      "height": 64,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "laptop-on-type",
+      "base": "laptop-on",
+      "name": "type",
+      "frameCount": 6,
+      "delay": 260,
+      "loop": true,
+      "width": 16,
+      "height": 13,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "led-strip-glow-cycle",
+      "base": "led-strip-glow",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 50,
+      "height": 13,
+      "folder": "lights/animations/"
+    },
+    {
+      "id": "led-strip-glow-night-cycle",
+      "base": "led-strip-glow-night",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 58,
+      "height": 17,
+      "folder": "lights/animations/"
+    },
+    {
+      "id": "led-strip-on-cycle",
+      "base": "led-strip-on",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 42,
+      "height": 5,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "led-strip-side-glow-cycle",
+      "base": "led-strip-side-glow",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 12,
+      "height": 16,
+      "folder": "lights/animations/"
+    },
+    {
+      "id": "led-strip-side-glow-night-cycle",
+      "base": "led-strip-side-glow-night",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 16,
+      "height": 20,
+      "folder": "lights/animations/"
+    },
+    {
+      "id": "led-strip-side-on-cycle",
+      "base": "led-strip-side-on",
+      "name": "cycle",
+      "frameCount": 12,
+      "delay": 140,
+      "loop": true,
+      "width": 6,
+      "height": 8,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "monitor-compact-on-type",
+      "base": "monitor-compact-on",
+      "name": "type",
+      "frameCount": 8,
+      "delay": 260,
+      "loop": true,
+      "width": 18,
+      "height": 15,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "monitor-on-type",
+      "base": "monitor-on",
+      "name": "type",
+      "frameCount": 8,
+      "delay": 260,
+      "loop": true,
+      "width": 18,
+      "height": 17,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "monitor-wide-compact-on-code",
+      "base": "monitor-wide-compact-on",
+      "name": "code",
+      "frameCount": 9,
+      "delay": 220,
+      "loop": true,
+      "width": 28,
+      "height": 14,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "monitor-wide-on-code",
+      "base": "monitor-wide-on",
+      "name": "code",
+      "frameCount": 9,
+      "delay": 220,
+      "loop": true,
+      "width": 28,
+      "height": 15,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "mug-steam",
+      "base": "mug",
+      "name": "steam",
+      "frameCount": 4,
+      "delay": 200,
+      "loop": true,
+      "width": 9,
+      "height": 13,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "pc-tower-on-rgb",
+      "base": "pc-tower-on",
+      "name": "rgb",
+      "frameCount": 2,
+      "delay": 260,
+      "loop": true,
+      "width": 11,
+      "height": 24,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "pc-tower-side-on-rgb",
+      "base": "pc-tower-side-on",
+      "name": "rgb",
+      "frameCount": 4,
+      "delay": 120,
+      "loop": true,
+      "width": 16,
+      "height": 22,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "printer-print",
+      "base": "printer",
+      "name": "print",
+      "frameCount": 9,
+      "delay": 170,
+      "loop": true,
+      "width": 18,
+      "height": 14,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "router-blink",
+      "base": "router",
+      "name": "blink",
+      "frameCount": 6,
+      "delay": 160,
+      "loop": true,
+      "width": 16,
+      "height": 10,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "standing-desk-rise",
+      "base": "standing-desk",
+      "name": "rise",
+      "frameCount": 15,
+      "delay": 130,
+      "loop": true,
+      "width": 32,
+      "height": 30,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "wall-clock-tick",
+      "base": "wall-clock",
+      "name": "tick",
+      "frameCount": 8,
+      "delay": 400,
+      "loop": true,
+      "width": 15,
+      "height": 15,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "window-curtains-night-stars-twinkle",
+      "base": "window-curtains-night-stars",
+      "name": "twinkle",
+      "frameCount": 8,
+      "delay": 180,
+      "loop": true,
+      "width": 34,
+      "height": 32,
+      "folder": "palette-<n>/<day|night>/animations/"
+    },
+    {
+      "id": "window-night-stars-twinkle",
+      "base": "window-night-stars",
+      "name": "twinkle",
+      "frameCount": 8,
+      "delay": 180,
+      "loop": true,
+      "width": 26,
+      "height": 27,
+      "folder": "palette-<n>/<day|night>/animations/"
+    }
+  ]
+}
