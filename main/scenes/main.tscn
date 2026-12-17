@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://b826k6lvqtor5" path="res://assets/ui/generic_dark/gdp_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://dokrb2nmiqjqb" path="res://scripts/main.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://cj0dl3u87pc6n" path="res://scenes/ui/top_bar.tscn" id="2_topbar"]
-[ext_resource type="PackedScene" path="res://scenes/room/room_bedroom.tscn" id="3_bedroom"]
+[ext_resource type="PackedScene" uid="uid://dgybj1knt43uq" path="res://scenes/room/room_bedroom.tscn" id="3_bedroom"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 10.0
@@ -76,10 +76,10 @@ stretch_shrink = 4
 [node name="RoomViewport" type="SubViewport" parent="RoomViewportContainer" unique_id=870651792]
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
-size = Vector2i(384, 216)
+size = Vector2i(320, 180)
 render_target_update_mode = 4
 
-[node name="RoomBedroom" parent="RoomViewportContainer/RoomViewport" instance=ExtResource("3_bedroom")]
+[node name="RoomBedroom" parent="RoomViewportContainer/RoomViewport" unique_id=1616600279 instance=ExtResource("3_bedroom")]
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1198690727]
 layer = 5

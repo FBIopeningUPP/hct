@@ -1,5 +1,7 @@
 extends Control
 
+const CONTRACT_MODAL = preload("res://scenes/ui/contract_modal.tscn")
+@onready var overlay_layer: CanvasLayer = $OverlayLayer
 @onready var btn_inbox: Button = $HUDLayer/ActionDock/BtnInbox
 @onready var btn_contracts: Button = $HUDLayer/ActionDock/BtnContracts
 @onready var btn_hire: Button = $HUDLayer/ActionDock/BtnHire
@@ -13,6 +15,7 @@ extends Control
 func _ready() -> void:
 	GameState.org_level_changed.connect(_on_org_level_changed)
 	_refresh_unlocked_tabs(GameState.org_level)
+	btn_contracts.pressed.connect(_open_contracts)
 
 
 func _on_org_level_changed(new_level: int, _level_name: String) -> void:
@@ -28,3 +31,8 @@ func _refresh_unlocked_tabs(level: int) -> void:
 	btn_hcb.visible = level >= 3
 	btn_ysws.visible = level >= 4
 	btn_events.visible = level >= 4
+
+func _open_contracts() -> void:
+	if overlay_layer.get_child_count() > 0:
+		return
+	overlay_layer.add_child(CONTRACT_MODAL.instantiate())
