@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://7l07rsl3qob4" path="res://assets/environment/office_furniture/Small-Plant.png" id="4_7w5gk"]
 [ext_resource type="Texture2D" uid="uid://1xmmlm10s5w2" path="res://assets/characters/modern_interiors/Adam_idle_anim_16x16.png" id="5_x5kej"]
 [ext_resource type="Script" uid="uid://dda0jvwah0bgc" path="res://scripts/room/founder.gd" id="6_founder"]
+[ext_resource type="Script" path="res://scripts/room/room_controller.gd" id="7_roomctrl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_188sv"]
 texture = ExtResource("1_jtd2x")
@@ -257,6 +258,7 @@ texture = ExtResource("1_jtd2x")
 sources/0 = SubResource("TileSetAtlasSource_188sv")
 
 [node name="RoomBedroom" type="Node2D" unique_id=1592384449]
+script = ExtResource("7_roomctrl")
 
 [node name="Background" type="ColorRect" parent="." unique_id=65633620]
 z_index = -10

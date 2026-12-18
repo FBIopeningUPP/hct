@@ -20,6 +20,7 @@ func _ready() -> void:
 	btn_contracts.pressed.connect(_open_contracts)
 	ContractManager.rent_resolved.connect(_on_rent_resolved)
 	btn_hire.pressed.connect(_open_roster.bind(true))
+	$HUDLayer/TopBar/MarginContainer/HBoxContainer/BtnTeam.pressed.connect(_open_roster.bind(false))
 
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)

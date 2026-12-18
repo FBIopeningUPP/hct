@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cm7iombkwkacs"]
+
+[ext_resource type="Script" uid="uid://dhiup7vk32aoa" path="res://scripts/room/gappy_actor.gd" id="1_script"]
+
+[node name="GappyActor" type="Node2D" unique_id=2067232474]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=494031529]
+hframes = 6
+vframes = 4
+
+[node name="Emote" type="Sprite2D" parent="." unique_id=1038849326]
+visible = false
+position = Vector2(0, -22)

@@ -26,7 +26,7 @@ func _refresh() -> void:
 	title_label.text = "Hire Contributors ($150)" if _showing_hire else "Your Team"
 	
 	var tab_row := HBoxContainer.new()
-	tab_row.add_theme_constant_override("sepration", 8)
+	tab_row.add_theme_constant_override("separation", 8)
 	var btn_team := Button.new()
 	btn_team.text = "Team (%d)" % (1 + RosterManager.team.size())
 	btn_team.pressed.connect(func():
@@ -50,7 +50,7 @@ func _refresh() -> void:
 	
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("sepration", 8)
+	list.add_theme_constant_override("separation", 8)
 	scroll.add_child(list)
 	
 	if _showing_hire:
@@ -70,12 +70,12 @@ func _refresh() -> void:
 
 func _make_gappy_row(g: GappyData, is_hire: bool) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("sepration", 10)
+	row.add_theme_constant_override("separation", 10)
 	
 	var portrait := TextureRect.new()
 	portrait.custom_minimum_size = Vector2(48, 48)
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var path := "res://assets/characters/villagers/%s/single/%s_neutral.png" % [g.sprite_id, g.sprite_id]
+	var path := "res://assets/characters/villagers/portraits/%s/single/%s_neutral.png" % [g.sprite_id, g.sprite_id]
 	if ResourceLoader.exists(path):
 		portrait.texture = load(path)
 	row.add_child(portrait)
