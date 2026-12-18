@@ -10,6 +10,7 @@ var _actors: Dictionary = {}
 func _ready() -> void:
 	RosterManager.roster_changed.connect(_sync_actors)
 	_sync_actors()
+	ShopManager.furniture_bought.connect(_spawn_furniture)
 
 func _sync_actors() -> void:
 	for g in _actors.keys():
@@ -23,3 +24,14 @@ func _sync_actors() -> void:
 			actor.position = walkable_bounds.get_center()
 			actor.setup(g, walkable_bounds)
 			_actors[g] = actor
+
+func _spawn_furniture(item: Dictionary) -> void:
+	if not ResourceLoader.exists(item["tex"]):
+		return
+	var spr := Sprite2D.new()
+	spr.texture = load(item["tex"])
+	spr.position = Vector2(
+		randf_range(walkable_bounds.position.x, walkable_bounds.end.x),
+		randf_range(walkable_bounds.position.y, walkable_bounds.end.y)
+	)
+	furniture_root.add_child(spr)
