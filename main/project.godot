@@ -22,6 +22,8 @@ ContractManager="*res://scripts/autoload/contract_manager.gd"
 RosterManager="*res://scripts/autoload/roster_manager.gd"
 ShopManager="*res://scripts/autoload/shop_manager.gd"
 HcbManager="*res://scripts/autoload/hcb_manager.gd"
+YswsManager="*res://scripts/autoload/ysws_manager.gd"
+InboxManager="*res://scripts/autoload/inbox_manager.gd"
 
 [display]
 

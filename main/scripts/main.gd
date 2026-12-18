@@ -4,6 +4,9 @@ const NOTICE_MODAL = preload("res://scenes/ui/notice_modal.tscn")
 const CONTRACT_MODAL = preload("res://scenes/ui/contract_modal.tscn")
 const ROSTER_MODAL = preload("res://scenes/ui/roster_modal.tscn")
 const SHOP_MODAL = preload("res://scenes/ui/shop_modal.tscn")
+const HCB_MODAL = preload("res://scenes/ui/hcb_modal.tscn")
+const YSWS_MODAL = preload("res://scenes/ui/ysws_modal.tscn")
+
 @onready var overlay_layer: CanvasLayer = $OverlayLayer
 @onready var btn_inbox: Button = $HUDLayer/ActionDock/BtnInbox
 @onready var btn_contracts: Button = $HUDLayer/ActionDock/BtnContracts
@@ -23,6 +26,8 @@ func _ready() -> void:
 	btn_hire.pressed.connect(_open_roster.bind(true))
 	$HUDLayer/TopBar/MarginContainer/HBoxContainer/BtnTeam.pressed.connect(_open_roster.bind(false))
 	btn_shop.pressed.connect(_open_shop)
+	btn_hcb.pressed.connect(_open_hcb)
+	btn_ysws.pressed.connect(_open_ysws)
 
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)
@@ -68,3 +73,13 @@ func _open_shop() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(SHOP_MODAL.instantiate())
+
+func _open_hcb() -> void:
+	if overlay_layer.get_child_count() > 0:
+		return
+	overlay_layer.add_child(HCB_MODAL.instantiate())
+
+func _open_ysws() -> void:
+	if overlay_layer.get_child_count() > 0:
+		return
+	overlay_layer.add_child(YSWS_MODAL.instantiate())
