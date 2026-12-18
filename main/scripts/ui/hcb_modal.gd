@@ -22,7 +22,7 @@ func _refresh() -> void:
 	title_label.text = "Virtual HCB (7% Fiscal Fee)"
 	
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("sepration", 8)
+	tabs.add_theme_constant_override("separation", 8)
 	
 	var btn_acc := Button.new()
 	btn_acc.text = "Accounts"
@@ -47,7 +47,7 @@ func _refresh() -> void:
 	
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("sepration", 8)
+	list.add_theme_constant_override("separation", 8)
 	scroll.add_child(list)
 	
 	if _showing_receipts:
@@ -63,7 +63,7 @@ func _build_accounts(list: VBoxContainer) -> void:
 	for acc_id in HcbManager.accounts:
 		var acc: Dictionary = HcbManager.accounts[acc_id]
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("sepration", 6)
+		row.add_theme_constant_override("separation", 6)
 		
 		var lbl := Label.new()
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -99,13 +99,13 @@ func _build_receipts(list: VBoxContainer) -> void:
 	
 	var tx: Dictionary = HcbManager.pending_receipts[0]
 	var lbl := Label.new()
-	lbl.text = "Tag this transactions:\b%s ($%d)" % [tx["desc"], absi(tx["amount"])]
+	lbl.text = "Tag this transaction:\n%s ($%d)" % [tx["desc"], absi(tx["amount"])]
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	list.add_child(lbl)
 	
 	var tags := ["Tools", "Food", "Sponsor", "Weird"]
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("sepration", 6)
+	row.add_theme_constant_override("separation", 6)
 	for t in tags:
 		var btn := Button.new()
 		btn.text = t
@@ -117,10 +117,11 @@ func _build_receipts(list: VBoxContainer) -> void:
 				_wrong_streak += 1
 				if _wrong_streak >= 3:
 					_wrong_streak = 0
-					GameState.cloud -= 1
+					GameState.clout -= 1
 			_refresh()
 		)
 		row.add_child(btn)
+	list.add_child(row)
 
 func _close() -> void:
 	GameState.pop_decision_lock()

@@ -14,12 +14,12 @@ const THEMES: Array[Dictionary] = [
 ]
 
 const PRIZES: Array[Dictionary] = [
-	{"names": "Stickers", "cost": 5, "pull": 0.9},
-	{"names": "Shirt", "cost": 20, "pull": 0.9},
-	{"names": "Books", "cost": 30, "pull": 0.9},
-	{"names": "Keyboard", "cost": 60, "pull": 0.9},
-	{"names": "3D Printer", "cost": 150, "pull": 0.9},
-	{"names": "Console", "cost": 300, "pull": 0.9},
+	{"name": "Stickers", "cost": 5, "pull": 0.9},
+	{"name": "Shirt", "cost": 20, "pull": 0.9},
+	{"name": "Books", "cost": 30, "pull": 0.9},
+	{"name": "Keyboard", "cost": 60, "pull": 0.9},
+	{"name": "3D Printer", "cost": 150, "pull": 0.9},
+	{"name": "Console", "cost": 300, "pull": 0.9},
 ]
 
 var active_programs: Array[YswsData] = []
@@ -34,7 +34,7 @@ func get_max_slots() -> int:
 	if GameState.org_level == 4: return 1
 	if GameState.org_level == 5: return 2
 	if GameState.org_level == 6: return 3
-	if GameState.org_levle == 7: return 4
+	if GameState.org_level == 7: return 4
 	return 5
 
 func launch_ysws(data: YswsData) -> bool:
@@ -54,7 +54,7 @@ func review_submissions(ysws: YswsData, sub: Dictionary, action: int) -> void:
 			GameState.clout -= 3
 		else:
 			ysws.ships += 1
-			ysws.budet = maxi(0, ysws.budget - ysws.prize_cost)
+			ysws.budget = maxi(0, ysws.budget - ysws.prize_cost)
 			GameState.clout += int(maxf(1, float(ysws.hours_required)/5))
 	elif action == 1:
 		if not sub["is_slop"] and sub["hours"] >= 20:

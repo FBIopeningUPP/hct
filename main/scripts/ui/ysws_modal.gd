@@ -25,7 +25,7 @@ func _refresh() -> void:
 	title_label.text = "YSWS (%d/%d slots)" % [YswsManager.active_programs.size(), YswsManager.get_max_slots()]
 	
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("sepration", 8)
+	tabs.add_theme_constant_override("separation", 8)
 	
 	var btn_live := Button.new()
 	btn_live.text = "Live & Review"
@@ -50,7 +50,7 @@ func _refresh() -> void:
 	
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("sepration", 0)
+	list.add_theme_constant_override("separation", 0)
 	scroll.add_child(list)
 	
 	if _showing_wizard:
@@ -73,11 +73,11 @@ func _build_dashboard(list: VBoxContainer) -> void:
 		
 		for sub in ysws.pending_submissions:
 			var row := HBoxContainer.new()
-			row.add_theme_constant_override("sepration", 4)
+			row.add_theme_constant_override("separation", 4)
 			
 			var info := Label.new()
 			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			info.text = "%s: %s (%dh, %d%%% AI)" % [sub["kid"], sub["project"], sub["hours"], sub["ai_pct"]]
+			info.text = "%s: %s (%dh, %d%% AI)" % [sub["kid"], sub["project"], sub["hours"], sub["ai_pct"]]
 			row.add_child(info)
 			
 			var actions := [["Approve", 0], ["Reject", 1], ["Ask+", 2], ["Flag", 3]]
@@ -98,7 +98,7 @@ func _build_wizard(list: VBoxContainer) -> void:
 	
 	var p_opt := OptionButton.new()
 	for p in YswsManager.PRIZES:
-		p_opt.add_item("%%s ($%d)" % [p["name"], p["cost"]])
+		p_opt.add_item("%s ($%d)" % [p["name"], p["cost"]])
 	p_opt.selected = _sel_prize
 	p_opt.item_selected.connect(func(idx: int): _sel_prize = idx)
 	list.add_child(p_opt)

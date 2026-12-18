@@ -10,7 +10,7 @@ extends Resource
 @export var hours_required: int = 10
 @export var budget: int = 500
 @export var weeks_left: int = 2
-@export var signpus: int = 0
+@export var signups: int = 0
 @export var ships: int = 0
 
 var pending_submissions: Array[Dictionary] = []
