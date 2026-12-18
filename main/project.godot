@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameState="*res://scripts/autoload/game_state.gd"
 ContractManager="*res://scripts/autoload/contract_manager.gd"
+RosterManager="*res://scripts/autoload/roster_manager.gd"
 
 [display]
 

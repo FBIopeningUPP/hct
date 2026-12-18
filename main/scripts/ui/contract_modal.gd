@@ -162,7 +162,7 @@ func _show_result(squashed_bug: bool) -> void:
 	if nightmare:
 		final_pay = int(final_pay * 0.5)
 		clout_gain = -5
-		summary = "Nightmare! Client loved it and tipped!\n+$%d | +%d Clout" % [final_pay, clout_gain]
+		summary = "Nightmare! Client ghosted half the invoice.\n+$%d | %d Clout" % [final_pay, clout_gain]
 	elif _reply_good and squashed_bug:
 		final_pay = int(final_pay * _approach_mult * 1.15)
 		clout_gain = 10

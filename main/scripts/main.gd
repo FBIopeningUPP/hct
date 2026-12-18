@@ -1,6 +1,8 @@
 extends Control
 
+const NOTICE_MODAL = preload("res://scenes/ui/notice_modal.tscn")
 const CONTRACT_MODAL = preload("res://scenes/ui/contract_modal.tscn")
+const ROSTER_MODAL = preload("res://scenes/ui/roster_modal.tscn")
 @onready var overlay_layer: CanvasLayer = $OverlayLayer
 @onready var btn_inbox: Button = $HUDLayer/ActionDock/BtnInbox
 @onready var btn_contracts: Button = $HUDLayer/ActionDock/BtnContracts
@@ -16,10 +18,12 @@ func _ready() -> void:
 	GameState.org_level_changed.connect(_on_org_level_changed)
 	_refresh_unlocked_tabs(GameState.org_level)
 	btn_contracts.pressed.connect(_open_contracts)
+	ContractManager.rent_resolved.connect(_on_rent_resolved)
+	btn_hire.pressed.connect(_open_roster.bind(true))
 
-
-func _on_org_level_changed(new_level: int, _level_name: String) -> void:
+func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)
+	_show_notice("Level Up! Lv.%d %s" % [new_level,level_name], "New systems unlocked in your bottom dock!")
 
 
 func _refresh_unlocked_tabs(level: int) -> void:
@@ -36,3 +40,23 @@ func _open_contracts() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(CONTRACT_MODAL.instantiate())
+
+func _on_rent_resolved(paid: bool, amount: int, skipped_streak: int) -> void:
+	if paid:
+		_show_notice("Sunday Night", "Paid weekly rent: -$%d.\nNew Monday contracts are on the board!" % amount)
+	elif skipped_streak == 1:
+		_show_notice("RED LETTER WARNING", "You couldn't pay $%d rent!\nPay next week or the landlord charges double." % amount)
+	else:
+		_show_notice("LANDLORD PENALTY", "Missed rent twice! Charged double: -$%d" % (amount * 2))
+
+func _show_notice(title_text: String, body_text: String) -> void:
+	var modal := NOTICE_MODAL.instantiate()
+	overlay_layer.add_child(modal)
+	modal.setup(title_text, body_text)
+
+func _open_roster(hire_tab: bool) -> void:
+	if overlay_layer.get_child_count() > 0:
+		return
+	var modal := ROSTER_MODAL.instantiate()
+	overlay_layer.add_child(modal)
+	modal.open_tab(hire_tab)

@@ -72,7 +72,7 @@ func _make_random_contract(level: int) -> ContractData:
 		{
 			"client": "Greg",
 			"type": ContractData.ClientType.GREG,
-			"title": "Crypto WWallet (URGENT)",
+			"title": "Crypto Wallet (URGENT)",
 			"ask": "Need a web3 wallet by Friday. paying real cash this time.",
 			"msg": "Bro can we add AI blockchain to the navbar",
 			"best": 1,

@@ -11,11 +11,13 @@ extends PanelContainer
 @onready var btn_1x: Button = $MarginContainer/HBoxContainer/SpeedBox/Btn1x
 @onready var btn_2x: Button = $MarginContainer/HBoxContainer/SpeedBox/Btn2x
 @onready var btn_4x: Button = $MarginContainer/HBoxContainer/SpeedBox/Btn4x
+@onready var btn_team: Button = $MarginContainer/HBoxContainer/BtnTeam
 
 func _ready() -> void:
 	GameState.stats_changed.connect(_refresh_stats)
 	GameState.time_changed.connect(_refresh_time)
 	GameState.speed_changed.connect(_refresh_speed_buttons)
+	RosterManager.roster_changed.connect(_refresh_team)
 	
 	btn_pause.pressed.connect(func(): GameState.set_speed(GameState.Speed.PAUSED))
 	btn_1x.pressed.connect(func(): GameState.set_speed(GameState.Speed.NORMAL))
@@ -25,6 +27,7 @@ func _ready() -> void:
 	_refresh_stats()
 	_refresh_time(GameState.week, GameState.day)
 	_refresh_speed_buttons(GameState.current_speed)
+	_refresh_team()
 	
 func _process(delta: float) -> void:
 	day_progress.value = GameState.get_day_progress()
@@ -43,4 +46,6 @@ func _refresh_speed_buttons(active_speed: GameState.Speed) -> void:
 	btn_1x.button_pressed = active_speed == GameState.Speed.NORMAL
 	btn_2x.button_pressed = active_speed == GameState.Speed.FAST
 	btn_4x.button_pressed = active_speed == GameState.Speed.ULTRA
-	
+
+func _refresh_team() -> void:
+	btn_team.text = "Team (%d)" % (1 + RosterManager.team.size())

@@ -33,6 +33,7 @@ var cash: int = 150:
 	set(value):
 		cash = value
 		stats_changed.emit()
+		_check_level_ups()
 
 var total_earned: int = 0
 
@@ -40,6 +41,7 @@ var clout: int = 0:
 	set(value):
 		clout = clampi(value, 0, 1000)
 		stats_changed.emit()
+		_check_level_ups()
 
 var community: int = 80:
 	set(value):
@@ -106,3 +108,11 @@ func get_day_progress() -> float:
 
 func get_org_level_name() -> String:
 	return ORG_LEVEL_NAMES.get(org_level, "Unknown")
+
+func _check_level_ups() -> void:
+	if org_level == 1 and total_earned >= 2000:
+		org_level = 2
+	elif org_level == 2 and cash >= 10000 and clout >= 100:
+		org_level = 3
+	elif org_level == 3 and cash >= 100000:
+		org_level = 4
