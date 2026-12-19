@@ -1,0 +1,528 @@
+[gd_scene format=4 uid="uid://jfc04kaedc"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/modern_interiors/16x16/Room_Builder_free_16x16.png" id="1_jtd2x"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Desk.png" id="2_dfsqr"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Chair.png" id="3_s5h4y"]
+[ext_resource type="Texture2D" path="res://assets/characters/modern_interiors/Adam_idle_anim_16x16.png" id="5_x5kej"]
+[ext_resource type="Script" path="res://scripts/room/founder.gd" id="6_founder"]
+[ext_resource type="Script" path="res://scripts/room/room_controller.gd" id="7_roomctrl"]
+[ext_resource type="Texture2D" path="res://assets/environment/tiny_home_office/palette-1/day/sprites/shadow-32x10.png" id="e14"]
+[ext_resource type="FontFile" path="res://assets/ui/generic_dark/fonts/TinyPixie2.ttf" id="8_font"]
+[ext_resource type="Texture2D" path="res://assets/environment/interiors_props/rug_large.png" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Sofa.png" id="e2"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Round-Table.png" id="e3"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Plant.png" id="e4"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Tall-Bookshelf.png" id="e5"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Coffee-Machine.png" id="e6"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Vending-Machine.png" id="e7"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Bin.png" id="e8"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Filing-Cabinet-Tall.png" id="e9"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Office-Printer.png" id="e10"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Board.png" id="e11"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Wall-Shelf.png" id="e12"]
+[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Wall-Clock.png" id="e13"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_188sv"]
+texture = ExtResource("1_jtd2x")
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+12:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+13:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+11:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+16:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+16:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+16:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+16:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+16:11/0 = 0
+0:12/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+11:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+15:12/0 = 0
+16:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+5:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+0:17/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+0:18/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+7:18/0 = 0
+8:18/0 = 0
+9:18/0 = 0
+0:19/0 = 0
+1:19/0 = 0
+2:19/0 = 0
+3:19/0 = 0
+4:19/0 = 0
+5:19/0 = 0
+6:19/0 = 0
+7:19/0 = 0
+8:19/0 = 0
+9:19/0 = 0
+0:20/0 = 0
+1:20/0 = 0
+2:20/0 = 0
+3:20/0 = 0
+7:20/0 = 0
+8:20/0 = 0
+9:20/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_n782w"]
+sources/0 = SubResource("TileSetAtlasSource_188sv")
+
+[node name="RoomLoft" type="Node2D"]
+script = ExtResource("7_roomctrl")
+walkable_bounds = Rect2(20, 48, 260, 130)
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 820.0
+offset_bottom = 724.0
+color = Color(0.0823529, 0.0784314, 0.0941176, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 112)
+
+[node name="FloorWalls" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAsAAAABAAAAAAABAAsAAAACAAAAAAABAAsAAAADAAAAAAABAAsAAAAEAAAAAAABAAsAAAAFAAAAAAABAAsAAAAGAAAAAAABAAsAAAAHAAAAAAABAAsAAAAIAAAAAAABAAsAAAAJAAAAAAABAAsAAAAKAAAAAAABAAsAAAALAAAAAAABAAsAAAAMAAAAAAABAAsAAAANAAAAAAABAAsAAAAOAAAAAAABAAsAAAAPAAAAAAABAAsAAAAQAAAAAAABAAsAAAARAAAAAAABAAsAAAASAAAAAAABAAsAAAATAAAAAAACAAsAAAAAAAEAAAAAAAwAAAABAAEAAAABAAwAAAACAAEAAAABAAwAAAADAAEAAAABAAwAAAAEAAEAAAABAAwAAAAFAAEAAAABAAwAAAAGAAEAAAABAAwAAAAHAAEAAAABAAwAAAAIAAEAAAABAAwAAAAJAAEAAAABAAwAAAAKAAEAAAABAAwAAAALAAEAAAABAAwAAAAMAAEAAAABAAwAAAANAAEAAAABAAwAAAAOAAEAAAABAAwAAAAPAAEAAAABAAwAAAAQAAEAAAABAAwAAAARAAEAAAABAAwAAAASAAEAAAABAAwAAAATAAEAAAACAAwAAAAAAAIAAAALAAcAAAABAAIAAAALAAcAAAACAAIAAAALAAcAAAADAAIAAAALAAcAAAAEAAIAAAALAAcAAAAFAAIAAAALAAcAAAAGAAIAAAALAAcAAAAHAAIAAAALAAcAAAAIAAIAAAALAAcAAAAJAAIAAAALAAcAAAAKAAIAAAALAAcAAAALAAIAAAALAAcAAAAMAAIAAAALAAcAAAANAAIAAAALAAcAAAAOAAIAAAALAAcAAAAPAAIAAAALAAcAAAAQAAIAAAALAAcAAAARAAIAAAALAAcAAAASAAIAAAALAAcAAAATAAIAAAALAAcAAAAAAAMAAAALAAcAAAABAAMAAAALAAcAAAACAAMAAAALAAcAAAADAAMAAAALAAcAAAAEAAMAAAALAAcAAAAFAAMAAAALAAcAAAAGAAMAAAALAAcAAAAHAAMAAAALAAcAAAAIAAMAAAALAAcAAAAJAAMAAAALAAcAAAAKAAMAAAALAAcAAAALAAMAAAALAAcAAAAMAAMAAAALAAcAAAANAAMAAAALAAcAAAAOAAMAAAALAAcAAAAPAAMAAAALAAcAAAAQAAMAAAALAAcAAAARAAMAAAALAAcAAAASAAMAAAALAAcAAAATAAMAAAALAAcAAAAAAAQAAAALAAcAAAABAAQAAAALAAcAAAACAAQAAAALAAcAAAADAAQAAAALAAcAAAAEAAQAAAALAAcAAAAFAAQAAAALAAcAAAAGAAQAAAALAAcAAAAHAAQAAAALAAcAAAAIAAQAAAALAAcAAAAJAAQAAAALAAcAAAAKAAQAAAALAAcAAAALAAQAAAALAAcAAAAMAAQAAAALAAcAAAANAAQAAAALAAcAAAAOAAQAAAALAAcAAAAPAAQAAAALAAcAAAAQAAQAAAALAAcAAAARAAQAAAALAAcAAAASAAQAAAALAAcAAAATAAQAAAALAAcAAAAAAAUAAAALAAcAAAABAAUAAAALAAcAAAACAAUAAAALAAcAAAADAAUAAAALAAcAAAAEAAUAAAALAAcAAAAFAAUAAAALAAcAAAAGAAUAAAALAAcAAAAHAAUAAAALAAcAAAAIAAUAAAALAAcAAAAJAAUAAAALAAcAAAAKAAUAAAALAAcAAAALAAUAAAALAAcAAAAMAAUAAAALAAcAAAANAAUAAAALAAcAAAAOAAUAAAALAAcAAAAPAAUAAAALAAcAAAAQAAUAAAALAAcAAAARAAUAAAALAAcAAAASAAUAAAALAAcAAAATAAUAAAALAAcAAAAAAAYAAAALAAcAAAABAAYAAAALAAcAAAACAAYAAAALAAcAAAADAAYAAAALAAcAAAAEAAYAAAALAAcAAAAFAAYAAAALAAcAAAAGAAYAAAALAAcAAAAHAAYAAAALAAcAAAAIAAYAAAALAAcAAAAJAAYAAAALAAcAAAAKAAYAAAALAAcAAAALAAYAAAALAAcAAAAMAAYAAAALAAcAAAANAAYAAAALAAcAAAAOAAYAAAALAAcAAAAPAAYAAAALAAcAAAAQAAYAAAALAAcAAAARAAYAAAALAAcAAAASAAYAAAALAAcAAAATAAYAAAALAAcAAAAAAAcAAAALAAcAAAABAAcAAAALAAcAAAACAAcAAAALAAcAAAADAAcAAAALAAcAAAAEAAcAAAALAAcAAAAFAAcAAAALAAcAAAAGAAcAAAALAAcAAAAHAAcAAAALAAcAAAAIAAcAAAALAAcAAAAJAAcAAAALAAcAAAAKAAcAAAALAAcAAAALAAcAAAALAAcAAAAMAAcAAAALAAcAAAANAAcAAAALAAcAAAAOAAcAAAALAAcAAAAPAAcAAAALAAcAAAAQAAcAAAALAAcAAAARAAcAAAALAAcAAAASAAcAAAALAAcAAAATAAcAAAALAAcAAAAAAAgAAAALAAcAAAABAAgAAAALAAcAAAACAAgAAAALAAcAAAADAAgAAAALAAcAAAAEAAgAAAALAAcAAAAFAAgAAAALAAcAAAAGAAgAAAALAAcAAAAHAAgAAAALAAcAAAAIAAgAAAALAAcAAAAJAAgAAAALAAcAAAAKAAgAAAALAAcAAAALAAgAAAALAAcAAAAMAAgAAAALAAcAAAANAAgAAAALAAcAAAAOAAgAAAALAAcAAAAPAAgAAAALAAcAAAAQAAgAAAALAAcAAAARAAgAAAALAAcAAAASAAgAAAALAAcAAAATAAgAAAALAAcAAAAAAAkAAAALAAcAAAABAAkAAAALAAcAAAACAAkAAAALAAcAAAADAAkAAAALAAcAAAAEAAkAAAALAAcAAAAFAAkAAAALAAcAAAAGAAkAAAALAAcAAAAHAAkAAAALAAcAAAAIAAkAAAALAAcAAAAJAAkAAAALAAcAAAAKAAkAAAALAAcAAAALAAkAAAALAAcAAAAMAAkAAAALAAcAAAANAAkAAAALAAcAAAAOAAkAAAALAAcAAAAPAAkAAAALAAcAAAAQAAkAAAALAAcAAAARAAkAAAALAAcAAAASAAkAAAALAAcAAAATAAkAAAALAAcAAAAAAAoAAAALAAcAAAABAAoAAAALAAcAAAACAAoAAAALAAcAAAADAAoAAAALAAcAAAAEAAoAAAALAAcAAAAFAAoAAAALAAcAAAAGAAoAAAALAAcAAAAHAAoAAAALAAcAAAAIAAoAAAALAAcAAAAJAAoAAAALAAcAAAAKAAoAAAALAAcAAAALAAoAAAALAAcAAAAMAAoAAAALAAcAAAANAAoAAAALAAcAAAAOAAoAAAALAAcAAAAPAAoAAAALAAcAAAAQAAoAAAALAAcAAAARAAoAAAALAAcAAAASAAoAAAALAAcAAAATAAoAAAALAAcAAAAAAAsAAAALAAcAAAABAAsAAAALAAcAAAACAAsAAAALAAcAAAADAAsAAAALAAcAAAAEAAsAAAALAAcAAAAFAAsAAAALAAcAAAAGAAsAAAALAAcAAAAHAAsAAAALAAcAAAAIAAsAAAALAAcAAAAJAAsAAAALAAcAAAAKAAsAAAALAAcAAAALAAsAAAALAAcAAAAMAAsAAAALAAcAAAANAAsAAAALAAcAAAAOAAsAAAALAAcAAAAPAAsAAAALAAcAAAAQAAsAAAALAAcAAAARAAsAAAALAAcAAAASAAsAAAALAAcAAAATAAsAAAALAAcAAAAAAAwAAAALAAcAAAABAAwAAAALAAcAAAACAAwAAAALAAcAAAADAAwAAAALAAcAAAAEAAwAAAALAAcAAAAFAAwAAAALAAcAAAAGAAwAAAALAAcAAAAHAAwAAAALAAcAAAAIAAwAAAALAAcAAAAJAAwAAAALAAcAAAAKAAwAAAALAAcAAAALAAwAAAALAAcAAAAMAAwAAAALAAcAAAANAAwAAAALAAcAAAAOAAwAAAALAAcAAAAPAAwAAAALAAcAAAAQAAwAAAALAAcAAAARAAwAAAALAAcAAAASAAwAAAALAAcAAAATAAwAAAALAAcAAAAAAA0AAAALAAcAAAABAA0AAAALAAcAAAACAA0AAAALAAcAAAADAA0AAAALAAcAAAAEAA0AAAALAAcAAAAFAA0AAAALAAcAAAAGAA0AAAALAAcAAAAHAA0AAAALAAcAAAAIAA0AAAALAAcAAAAJAA0AAAALAAcAAAAKAA0AAAALAAcAAAALAA0AAAALAAcAAAAMAA0AAAALAAcAAAANAA0AAAALAAcAAAAOAA0AAAALAAcAAAAPAA0AAAALAAcAAAAQAA0AAAALAAcAAAARAA0AAAALAAcAAAASAA0AAAALAAcAAAATAA0AAAALAAcAAAA=")
+tile_set = SubResource("TileSet_n782w")
+
+[node name="Shadows" type="Node2D" parent="."]
+z_index = -1
+
+[node name="desk_shadow1" type="Sprite2D" parent="Shadows"]
+position = Vector2(48, 92)
+texture = ExtResource("e14")
+
+[node name="desk_shadow2" type="Sprite2D" parent="Shadows"]
+position = Vector2(104, 92)
+texture = ExtResource("e14")
+
+[node name="desk_shadow3" type="Sprite2D" parent="Shadows"]
+position = Vector2(160, 92)
+texture = ExtResource("e14")
+
+[node name="desk_shadow4" type="Sprite2D" parent="Shadows"]
+position = Vector2(48, 148)
+texture = ExtResource("e14")
+
+[node name="desk_shadow5" type="Sprite2D" parent="Shadows"]
+position = Vector2(104, 148)
+texture = ExtResource("e14")
+
+[node name="desk_shadow6" type="Sprite2D" parent="Shadows"]
+position = Vector2(160, 148)
+texture = ExtResource("e14")
+
+[node name="desk_shadow7" type="Sprite2D" parent="Shadows"]
+position = Vector2(216, 92)
+texture = ExtResource("e14")
+
+[node name="desk_shadow8" type="Sprite2D" parent="Shadows"]
+position = Vector2(272, 92)
+texture = ExtResource("e14")
+
+[node name="desk_shadow9" type="Sprite2D" parent="Shadows"]
+position = Vector2(216, 148)
+texture = ExtResource("e14")
+
+[node name="desk_shadow10" type="Sprite2D" parent="Shadows"]
+position = Vector2(272, 148)
+texture = ExtResource("e14")
+
+[node name="desk_shadow11" type="Sprite2D" parent="Shadows"]
+position = Vector2(48, 204)
+texture = ExtResource("e14")
+
+[node name="desk_shadow12" type="Sprite2D" parent="Shadows"]
+position = Vector2(104, 204)
+texture = ExtResource("e14")
+
+[node name="desk_shadow13" type="Sprite2D" parent="Shadows"]
+position = Vector2(160, 204)
+texture = ExtResource("e14")
+
+[node name="desk_shadow14" type="Sprite2D" parent="Shadows"]
+position = Vector2(216, 204)
+texture = ExtResource("e14")
+
+[node name="Rugs" type="Node2D" parent="."]
+
+[node name="rug_home" type="Sprite2D" parent="Rugs"]
+position = Vector2(282, 216)
+texture = ExtResource("e1")
+
+[node name="WallDecor" type="Node2D" parent="."]
+z_index = 1
+
+[node name="board" type="Sprite2D" parent="WallDecor"]
+position = Vector2(160, 24)
+texture = ExtResource("e11")
+
+[node name="wall_shelf" type="Sprite2D" parent="WallDecor"]
+position = Vector2(72, 24)
+texture = ExtResource("e12")
+
+[node name="wall_clock" type="Sprite2D" parent="WallDecor"]
+position = Vector2(240, 24)
+texture = ExtResource("e13")
+
+[node name="Furniture" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Desk1" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 76)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair1" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 85)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk2" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 76)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair2" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 85)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk3" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 76)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair3" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 85)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk4" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 132)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair4" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 141)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk5" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 132)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair5" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 141)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk6" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 132)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair6" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 141)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk7" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 76)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair7" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 85)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk8" type="Sprite2D" parent="Furniture"]
+position = Vector2(272, 76)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair8" type="Sprite2D" parent="Furniture"]
+position = Vector2(272, 85)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk9" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 132)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair9" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 141)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk10" type="Sprite2D" parent="Furniture"]
+position = Vector2(272, 132)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair10" type="Sprite2D" parent="Furniture"]
+position = Vector2(272, 141)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk11" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 188)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair11" type="Sprite2D" parent="Furniture"]
+position = Vector2(48, 197)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk12" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 188)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair12" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 197)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk13" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 188)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair13" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 197)
+texture = ExtResource("3_s5h4y")
+
+[node name="Desk14" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 188)
+texture = ExtResource("2_dfsqr")
+
+[node name="Chair14" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 197)
+texture = ExtResource("3_s5h4y")
+
+[node name="big_sofa" type="Sprite2D" parent="Furniture"]
+position = Vector2(286, 190)
+texture = ExtResource("e2")
+
+[node name="round_table" type="Sprite2D" parent="Furniture"]
+position = Vector2(282, 150)
+texture = ExtResource("e3")
+
+[node name="big_plant" type="Sprite2D" parent="Furniture"]
+position = Vector2(300, 74)
+texture = ExtResource("e4")
+
+[node name="tall_bookshelf" type="Sprite2D" parent="Furniture"]
+position = Vector2(300, 110)
+texture = ExtResource("e5")
+
+[node name="coffee" type="Sprite2D" parent="Furniture"]
+position = Vector2(24, 212)
+texture = ExtResource("e6")
+
+[node name="vending" type="Sprite2D" parent="Furniture"]
+position = Vector2(56, 210)
+texture = ExtResource("e7")
+
+[node name="bin" type="Sprite2D" parent="Furniture"]
+position = Vector2(244, 214)
+texture = ExtResource("e8")
+
+[node name="filing" type="Sprite2D" parent="Furniture"]
+position = Vector2(272, 210)
+texture = ExtResource("e9")
+
+[node name="printer" type="Sprite2D" parent="Furniture"]
+position = Vector2(216, 212)
+texture = ExtResource("e10")
+
+[node name="Banana" type="Sprite2D" parent="Furniture"]
+position = Vector2(160, 160)
+texture = ExtResource("5_x5kej")
+hframes = 24
+script = ExtResource("6_founder")

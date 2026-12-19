@@ -1,5 +1,11 @@
 extends Control
-
+const ROOM_SCENES: Array[String] = [
+	"res://scenes/room/room_bedroom.tscn",
+	"res://scenes/room/room_garage.tscn",
+	"res://scenes/room/room_office.tscn",
+	"res://scenes/room/room_loft.tscn",
+	"res://scenes/room/room_hq.tscn",
+]
 const NOTICE_MODAL = preload("res://scenes/ui/notice_modal.tscn")
 const CONTRACT_MODAL = preload("res://scenes/ui/contract_modal.tscn")
 const ROSTER_MODAL = preload("res://scenes/ui/roster_modal.tscn")
@@ -116,10 +122,10 @@ func _on_room_upgraded(new_tier: int, tier_name: String) -> void:
 		tw.tween_property(mat, "shader_parameter/factor", 1, .35)
 		await tw.finished
 	
-	if new_tier == 1:
+	if new_tier >= 0 and new_tier < ROOM_SCENES.size():
 		for child in room_viewport.get_children():
 			child.queue_free()
-		room_viewport.add_child(ROOM_GARAGE.instantiate())
+		var scene := load(ROOM_SCENES[new_tier])
 	
 	if mat:
 		var tw2 := create_tween()

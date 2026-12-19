@@ -10,7 +10,7 @@ func _ready() -> void:
 	GameState.org_level_changed.connect(_on_level_up)
 	YswsManager.ysws_shipped.connect(_on_ysws_shipped)
 	GameState.week_ended.connect(_on_week_ended)
-	
+	GameState.day_passed.connect(_on_day_passed)
 	add_message(
 		"Welcome to HCT",
 		"You're one kid with a laptop and $150 Check contracts to fix Mrs. Maples site before sunday rent($60)"
@@ -56,4 +56,19 @@ func _on_week_ended(finished_week: int) -> void:
 		)
 	elif finished_week >= 2 and randf() < 0.4:
 		add_message("Weekly Digest", "Week %d wrapped up. Keep Shipping!" % finished_week)
-		
+
+func _on_day_passed(_week: int, _day: int) -> void:
+	if randf() > .22:
+		return
+	
+	var has_creativity := false
+	var has_chaos := false
+	for item in ShopManager.owned_furniture:
+		if item["category"] == "Creativity":
+			has_creativity = true
+		elif item["category"] == "Chaos":
+			has_chaos = true
+	if has_creativity and randf() < .5:
+		add_message("Good idea!", "Someone sketeched a wild idea on the whiteboard (+150)", 150, 2)
+	elif has_chaos:
+		add_message("2am chaos incident", "Someone spilled and energy drink on the power strip! (-$50, +3 Vibe)", -50, 3)
