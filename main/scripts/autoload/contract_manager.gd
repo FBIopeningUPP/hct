@@ -116,6 +116,31 @@ func _make_random_contract(level: int) -> ContractData:
 	]
 	
 	var pick: Dictionary = pool.pick_random()
+	
+	if RosterManager.team.size() >= 3 and level >= 3:
+		pool.append({
+			"client": "MegaCorp",
+			"type": ContractData.ClientType.FOUNDER,
+			"title": "Agency: Rebuild Dashboard",
+			"ask": "Full Stack analytics portal. Needs a real team of 3+ Gappies",
+			"msg": "Can we ship this before Q4 board meeting?",
+			"best": 1,
+			"pay": 3500,
+			"stat": ContractData.StatType.BUILD,
+			"flag": "Agency Contract (3+ Gappies)",
+		})
+		pool.append({
+			"client": "State Hackathon",
+			"type": ContractData.ClientType.SWEET,
+			"title": "Agency: Event Portal",
+			"ask": "Registration + Juding app for 500 students",
+			"msg": "Could you add a live leaderboard too",
+			"best": 0,
+			"pay": 2500,
+			"stat": ContractData.StatType.DESIGN,
+			"flag": "Agency Contract (3+ Gappies)",
+		})
+	
 	var c := ContractData.new()
 	c.id = "c_%d_%d" % [Time.get_ticks_msec(), randi() % 1000]
 	c.client_name = pick["client"]
