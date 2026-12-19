@@ -3,7 +3,7 @@ extends Node
 signal ysws_updated
 signal ysws_shipped(program: YswsData, clout_gained: int)
 signal fraud_reported(sub: Dictionary)
-
+signal ysws_disaster(ysws: YswsData, kind: String)
 const THEMES: Array[Dictionary] = [
 	{ "name": "Ship a Game", "heat": 1.4 },
 	{ "name": "Ship a Website", "heat": 1.4},
@@ -24,6 +24,7 @@ const PRIZES: Array[Dictionary] = [
 
 var active_programs: Array[YswsData] = []
 var legacy_counts: Dictionary = {}
+var fraud_queue: Array[Dictionary] = []
 
 func _ready() -> void:
 	GameState.day_passed.connect(_on_day_passed)
@@ -43,6 +44,8 @@ func launch_ysws(data: YswsData) -> bool:
 	if GameState.cash < 200:
 		return false
 	GameState.cash -= 200
+	if legacy_counts.get(data.theme_name, 0) >= 3:
+		data.heat += .2
 	active_programs.append(data)
 	ysws_updated.emit()
 	return true
@@ -62,6 +65,7 @@ func review_submissions(ysws: YswsData, sub: Dictionary, action: int) -> void:
 	elif action == 2:
 		GameState.clout += 1
 	elif action == 3:
+		fraud_queue.append(sub)
 		fraud_reported.emit(sub)
 	ysws_updated.emit()
 
@@ -79,6 +83,8 @@ func _on_day_passed(_week: int, _day: int) -> void:
 			"is_slop": is_slop,
 			"trust": randf_range(1.5, 3.8) if is_slop else randf_range(5, 9.5),
 		})
+		if randf() < 0.15:
+			ysws_disaster.emit(ysws, ["out of stock", "audit_200h", "sponsor_rename"].pick_random())
 	if not active_programs.is_empty():
 		ysws_updated.emit()
 

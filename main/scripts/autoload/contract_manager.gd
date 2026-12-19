@@ -50,6 +50,12 @@ func complete_contract(contract: ContractData, final_pay: int, clout_delta: int)
 	GameState.add_cash(final_pay)
 	GameState.clout += clout_delta
 	board_updated.emit()
+	SfxManager.play_cash()
+	for g in RosterManager.team:
+		g.xp += 10
+		if g.xp >= g.level * 50 and g.level < 4:
+			g.level += 1
+			InboxManager.add_message("Promotion!", "%s leveled up to %s!" % [g.gappy_name, g.get_title()])
 
 func get_weekly_rent() -> int:
 	return RENT_BY_TIER[clampi(room_tier, 0, RENT_BY_TIER.size() - 1)]

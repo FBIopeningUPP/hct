@@ -13,6 +13,8 @@ const SHOP_MODAL = preload("res://scenes/ui/shop_modal.tscn")
 const HCB_MODAL = preload("res://scenes/ui/hcb_modal.tscn")
 const YSWS_MODAL = preload("res://scenes/ui/ysws_modal.tscn")
 const INFO_LIST_MODAL = preload("res://scenes/ui/info_list_modal.tscn")
+const FRAUD_MODAL = preload("res://scenes/ui/fraud_modal.tscn")
+const ENDING_MODAL = preload("res://scenes/ui/ending_modal.tscn")
 const ROOM_GARAGE = preload("res://scenes/room/room_garage.tscn")
 @onready var overlay_layer: CanvasLayer = $OverlayLayer
 @onready var btn_inbox: Button = $HUDLayer/ActionDock/BtnInbox
@@ -24,6 +26,8 @@ const ROOM_GARAGE = preload("res://scenes/room/room_garage.tscn")
 @onready var btn_events: Button = $HUDLayer/ActionDock/BtnEvents
 @onready var btn_scrapbook: Button = $HUDLayer/ActionDock/BtnScrapbook
 @onready var room_viewport: SubViewport = $RoomViewportContainer/RoomViewport
+
+var _ending_shown: bool = false
 @onready var transition_rect: ColorRect = $OverlayLayer/TransitionRect
 
 func _ready() -> void:
@@ -41,6 +45,8 @@ func _ready() -> void:
 	btn_events.pressed.connect(_open_info_modal.bind("events"))
 	YswsManager.fraud_reported.connect(_on_fraud_reported)
 	ShopManager.room_upgraded.connect(_on_room_upgraded)
+	GameState.stats_changed.connect(_check_ending)
+	YswsManager.ysws_disaster.connect(_on_ysws_disaster)
 
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)
@@ -61,6 +67,7 @@ func _open_contracts() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(CONTRACT_MODAL.instantiate())
+	SfxManager.play_click()
 
 func _on_rent_resolved(paid: bool, amount: int, skipped_streak: int) -> void:
 	if paid:
@@ -69,6 +76,7 @@ func _on_rent_resolved(paid: bool, amount: int, skipped_streak: int) -> void:
 		_show_notice("RED LETTER WARNING", "You couldn't pay $%d rent!\nPay next week or the landlord charges double." % amount)
 	else:
 		_show_notice("LANDLORD PENALTY", "Missed rent twice! Charged double: -$%d" % (amount * 2))
+
 
 func _show_notice(title_text: String, body_text: String) -> void:
 	var modal := NOTICE_MODAL.instantiate()
@@ -81,21 +89,25 @@ func _open_roster(hire_tab: bool) -> void:
 	var modal := ROSTER_MODAL.instantiate()
 	overlay_layer.add_child(modal)
 	modal.open_tab(hire_tab)
+	SfxManager.play_click()
 
 func _open_shop() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(SHOP_MODAL.instantiate())
+	SfxManager.play_click() 
 
 func _open_hcb() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(HCB_MODAL.instantiate())
+	SfxManager.play_click()
 
 func _open_ysws() -> void:
 	if overlay_layer.get_child_count() > 0:
 		return
 	overlay_layer.add_child(YSWS_MODAL.instantiate())
+	SfxManager.play_click()
 
 func _open_info_modal(mode: String) -> void:
 	if overlay_layer.get_child_count() > 0:
@@ -103,17 +115,12 @@ func _open_info_modal(mode: String) -> void:
 	var modal := INFO_LIST_MODAL.instantiate()
 	overlay_layer.add_child(modal)
 	modal.open_mode(mode)
+	SfxManager.play_click()
 
-func _on_fraud_reported(sub: Dictionary) -> void:
-	var trust: float = sub.get("trust", 5)
-	var verdict := "FLAGGED (Blocked From YSWS)" if trust < 4 else "CLEARED (Legit, work, trustscore %.1f)" % trust
-	if trust < 4:
-		GameState.clout += 5
-	else:
-		GameState.community -= 3
-	_show_notice("Fraud Squad Audit", "Project: %s by %s\nTrust Score: %.1f / 10\nVerdict: %s" % [
-		sub["project"], sub["kid"], trust, verdict
-	])
+func _on_fraud_reported(_sub: Dictionary) -> void:
+	if overlay_layer.get_child_count() > 0:
+		return
+	overlay_layer.add_child(FRAUD_MODAL.instantiate())
 
 func _on_room_upgraded(new_tier: int, tier_name: String) -> void:
 	var mat := transition_rect.material as ShaderMaterial
@@ -132,3 +139,20 @@ func _on_room_upgraded(new_tier: int, tier_name: String) -> void:
 		tw2.tween_property(mat, "shader_parameter/factor", 0, .35)
 	
 	_show_notice("Room Upgraded!", "Welcome to %s!" % tier_name)
+
+func _on_ysws_disaster(ysws: YswsData, kind: String) -> void:
+	if kind == "out_of_stock":
+		GameState.cash -= 100
+		_show_notice("YSWS Disaster!","%s prize supplier is out of stock! Paid $100 expedited shupping" % ysws.program_name)
+	elif kind == "audit_200h":
+		_show_notice("200h Submission!", "A kid submitted a 200 hour project to %s! Check your review queue." % ysws.program_name)
+	else:
+		GameState.community -= 3
+		_show_notice("Sponsor Rename", "A sponsor asked to rename %s! (-3 Vibe)" % ysws.program_name)
+
+func _check_ending() -> void:
+	if _ending_shown:
+		return
+	if GameState.clout >= 1000 or ContractManager.missed_rent_streak >= 3:
+		_ending_shown = true
+		overlay_layer.add_child(ENDING_MODAL.instantiate())

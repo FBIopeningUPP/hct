@@ -1,5 +1,5 @@
 extends PanelContainer
-
+const EVENT_MODAL = preload("res://scenes/ui/event_modal.tscn")
 @onready var title_label: Label = $MarginContainer/VBoxContainer/Header/TitleLabel
 @onready var btn_close: Button = $MarginContainer/VBoxContainer/Header/BtnClose
 @onready var content_box: VBoxContainer = $MarginContainer/VBoxContainer/ContentBox
@@ -93,8 +93,13 @@ func _refresh() -> void:
 			btn.disabled = GameState.cash < t[1]
 			btn.pressed.connect(func():
 				GameState.cash -= t[1]
-				GameState.clout += t[2]
-				InboxManager.capture_scrapbook("Hosted %s!" % t[0])
+				btn.pressed.connect(func():
+					GameState.cash -= t[1]
+					var em := EVENT_MODAL.instantiate()
+					get_parent().add_child(em)
+					em.setup(t[0], t[2])
+					_close()
+				)
 				_refresh()
 			)
 			row.add_child(btn)

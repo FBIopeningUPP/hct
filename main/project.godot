@@ -25,6 +25,7 @@ HcbManager="*res://scripts/autoload/hcb_manager.gd"
 YswsManager="*res://scripts/autoload/ysws_manager.gd"
 InboxManager="*res://scripts/autoload/inbox_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
+SfxManager="*res://scripts/autoload/sfx_manager.gd"
 
 [display]
 
