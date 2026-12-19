@@ -71,6 +71,12 @@ func _build_dashboard(list: VBoxContainer) -> void:
 		hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(hdr)
 		
+		var btn_hype := Button.new()
+		btn_hype.text = "Hype Post ($100 -> +25 signups, +5 Clout)"
+		btn_hype.disabled = GameState.cash < 100
+		btn_hype.pressed.connect(func(): YswsManager.hype_ysws(ysws))
+		list.add_child(btn_hype)
+		
 		for sub in ysws.pending_submissions:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 4)
@@ -87,6 +93,7 @@ func _build_dashboard(list: VBoxContainer) -> void:
 				btn.pressed.connect(func(): YswsManager.review_submissions(ysws, sub, a[1]))
 				row.add_child(btn)
 			list.add_child(row)
+
 
 func _build_wizard(list: VBoxContainer) -> void:
 	var t_opt := OptionButton.new()

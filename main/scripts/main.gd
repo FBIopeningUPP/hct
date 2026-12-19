@@ -7,6 +7,7 @@ const SHOP_MODAL = preload("res://scenes/ui/shop_modal.tscn")
 const HCB_MODAL = preload("res://scenes/ui/hcb_modal.tscn")
 const YSWS_MODAL = preload("res://scenes/ui/ysws_modal.tscn")
 const INFO_LIST_MODAL = preload("res://scenes/ui/info_list_modal.tscn")
+const ROOM_GARAGE = preload("res://scenes/room/room_garage.tscn")
 @onready var overlay_layer: CanvasLayer = $OverlayLayer
 @onready var btn_inbox: Button = $HUDLayer/ActionDock/BtnInbox
 @onready var btn_contracts: Button = $HUDLayer/ActionDock/BtnContracts
@@ -16,7 +17,8 @@ const INFO_LIST_MODAL = preload("res://scenes/ui/info_list_modal.tscn")
 @onready var btn_ysws: Button = $HUDLayer/ActionDock/BtnYSWS
 @onready var btn_events: Button = $HUDLayer/ActionDock/BtnEvents
 @onready var btn_scrapbook: Button = $HUDLayer/ActionDock/BtnScrapbook
-
+@onready var room_viewport: SubViewport = $RoomViewportContainer/RoomViewport
+@onready var transition_rect: ColorRect = $OverlayLayer/TransitionRect
 
 func _ready() -> void:
 	GameState.org_level_changed.connect(_on_org_level_changed)
@@ -31,6 +33,8 @@ func _ready() -> void:
 	btn_inbox.pressed.connect(_open_info_modal.bind("inbox"))
 	btn_scrapbook.pressed.connect(_open_info_modal.bind("scrapbook"))
 	btn_events.pressed.connect(_open_info_modal.bind("events"))
+	YswsManager.fraud_reported.connect(_on_fraud_reported)
+	ShopManager.room_upgraded.connect(_on_room_upgraded)
 
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)
@@ -93,3 +97,32 @@ func _open_info_modal(mode: String) -> void:
 	var modal := INFO_LIST_MODAL.instantiate()
 	overlay_layer.add_child(modal)
 	modal.open_mode(mode)
+
+func _on_fraud_reported(sub: Dictionary) -> void:
+	var trust: float = sub.get("trust", 5)
+	var verdict := "FLAGGED (Blocked From YSWS)" if trust < 4 else "CLEARED (Legit, work, trustscore %.1f)" % trust
+	if trust < 4:
+		GameState.clout += 5
+	else:
+		GameState.community -= 3
+	_show_notice("Fraud Squad Audit", "Project: %s by %s\nTrust Score: %.1f / 10\nVerdict: %s" % [
+		sub["project"], sub["kid"], trust, verdict
+	])
+
+func _on_room_upgraded(new_tier: int, tier_name: String) -> void:
+	var mat := transition_rect.material as ShaderMaterial
+	if mat:
+		var tw := create_tween()
+		tw.tween_property(mat, "shader_parameter/factor", 1, .35)
+		await tw.finished
+	
+	if new_tier == 1:
+		for child in room_viewport.get_children():
+			child.queue_free()
+		room_viewport.add_child(ROOM_GARAGE.instantiate())
+	
+	if mat:
+		var tw2 := create_tween()
+		tw2.tween_property(mat, "shader_parameter/factor", 0, .35)
+	
+	_show_notice("Room Upgraded!", "Welcome to %s!" % tier_name)

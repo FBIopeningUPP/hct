@@ -18,6 +18,7 @@ var hire_pool: Array[GappyData] = []
 func _ready() -> void:
 	GameState.week_ended.connect(_on_week_ended)
 	GameState.org_level_changed.connect(_on_org_level_changed)
+	GameState.day_passed.connect(_on_day_passed)
 	refresh_hire_pool()
 
 func refresh_hire_pool() -> void:
@@ -82,3 +83,32 @@ func _on_week_ended(_finished_week: int) -> void:
 				g.morale = maxi(0, g.morale - 15)
 			payroll_resolved.emit(false, payroll)
 	refresh_hire_pool()
+
+func _on_day_passed(_week: int, _day: int) -> void:
+	if team.is_empty():
+		return
+	
+	var regen_bonus := 0
+	for item in ShopManager.owned_furniture:
+		if item["category"] in ["Mood", "Social"]:
+			regen_bonus += 1
+	
+	var quitters: Array[GappyData] = []
+	for g in team:
+		if g.quirk != "Relentless":
+			g.energy = maxi(0, g.energy - 1)
+		g.energy = mini(g.max_energy, g.energy + regen_bonus)
+		g.morale = clampi(g.morale + regen_bonus * 3 - 2, 0, 100)
+		
+		if g.get_mood() == GappyData.Mood.BURNT_OUT and not g.is_founder_friend:
+			if randf() < .25:
+				quitters.append(g)
+		
+	for q in quitters:
+		team.erase(q)
+		InboxManager.add_message(
+			"Farewell from %s" % q.gappy_name,
+			"I'm too burnt out to keep shipping. Left my badge on the desk - %s" % q.gappy_name
+		)
+	
+	roster_changed.emit()

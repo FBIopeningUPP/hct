@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dokrb2nmiqjqb" path="res://scripts/main.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://cj0dl3u87pc6n" path="res://scenes/ui/top_bar.tscn" id="2_topbar"]
 [ext_resource type="PackedScene" uid="uid://dgybj1knt43uq" path="res://scenes/room/room_bedroom.tscn" id="3_bedroom"]
+[ext_resource type="Shader" uid="uid://ovrd5ydp8p0q" path="res://assets/shaders/transition.gdshader" id="4_shader"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 10.0
@@ -52,6 +53,19 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_transition"]
+shader = ExtResource("4_shader")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/node_resolution = Vector2(0, 0)
+shader_parameter/factor = 0.0
+shader_parameter/width = 0.4
+shader_parameter/gradient_fixed = false
+shader_parameter/shape_tiling = 32.0
+shader_parameter/shape_rotation = 0.0
+shader_parameter/shape_scroll = Vector2(0, 0)
+shader_parameter/shape_feathering = 0.0
+shader_parameter/shape_treshold = 1.0
 
 [node name="Main" type="Control" unique_id=1962442012]
 layout_mode = 3
@@ -174,3 +188,14 @@ text = "Scrapbook"
 
 [node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1208250643]
 layer = 10
+
+[node name="TransitionRect" type="ColorRect" parent="OverlayLayer" unique_id=1665335506]
+material = SubResource("ShaderMaterial_transition")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

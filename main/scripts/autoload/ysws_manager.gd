@@ -98,3 +98,12 @@ func _on_week_ended(_finished_week: int) -> void:
 	
 	if not finished.is_empty():
 		ysws_updated.emit()
+
+func hype_ysws(ysws: YswsData) -> bool:
+	if GameState.cash < 100:
+		return false
+	GameState.cash -= 100
+	ysws.signups += 25
+	GameState.clout += 5
+	ysws_updated.emit()
+	return true

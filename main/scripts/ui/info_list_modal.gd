@@ -73,6 +73,9 @@ func _refresh() -> void:
 	elif _mode == "events":
 		title_label.text = "Offline Events"
 		var tiers := [
+			["Satellite: Boba Bash(local)", 400, 19],
+			["Satellite: Daydream (global)", 800, 32],
+			["Haven (Game Dev)", 1200, 45],
 			["Meetup (20-40 kids)", 1000, 40],
 			["Hackathon (60-150 kids)", 15000, 120],
 			["Camp (3 days)", 45000, 200],

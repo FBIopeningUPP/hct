@@ -101,6 +101,29 @@ func _make_gappy_row(g: GappyData, is_hire: bool) -> HBoxContainer:
 		)
 		row.add_child(name_edit)
 		
+		var div_opt := OptionButton.new()
+		for d_name in ["HQ", "YSWS", "HCB", "FRAUD SQUAD", "CREWS"]:
+			div_opt.add_item(d_name)
+		div_opt.selected = g.division
+		div_opt.item_selected.connect(func(idx: int):
+			g.division = idx
+			RosterManager.roster_changed.emit()
+		)
+		row.add_child(div_opt)
+		
+		if g.level < 4:
+			var btn_promo := Button.new()
+			btn_promo.text = "Promote (10 Clout)"
+			btn_promo.disabled = GameState.clout < 10
+			btn_promo.pressed.connect(func():
+				GameState.clout -= 10
+				g.level += 1
+				if g.level >= 3:
+					g.layer = GappyData.Layer.STAFF
+				RosterManager.roster_changed.emit()
+			)
+			row.add_child(btn_promo)
+		
 		if not g.is_founder_friend:
 			var btn_fire := Button.new()
 			btn_fire.text = "Fire"
