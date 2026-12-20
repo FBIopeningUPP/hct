@@ -44,6 +44,5 @@ full licence details are in [credits.md](credits.md) - including the non-commerc
 ## AI Usage Declaration
 I used AI to help me with:
 - fixing bugs and broken Godot scenes
-- building the room scenes and UI layouts
 - wiring up systems (save/load, HCB ledger, YSWS queue, fraud squad)
 - balancing numbers and writing some of the flavour text
