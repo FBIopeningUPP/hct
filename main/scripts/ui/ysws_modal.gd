@@ -81,9 +81,16 @@ func _build_dashboard(list: VBoxContainer) -> void:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 4)
 			
+			var best_care := 0
+			for g in RosterManager.team:
+				best_care = maxi(best_care, g.care)
+			var hint := ""
+			if best_care >= 4:
+				hint = " | Hint: SUS!" if sub["is_slop"] else " | Hint: Legit"
+			
 			var info := Label.new()
 			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			info.text = "%s: %s (%dh, %d%% AI)" % [sub["kid"], sub["project"], sub["hours"], sub["ai_pct"]]
+			info.text = "%s: %s (%dh, %d%% AI)%s" % [sub["kid"], sub["project"], sub["hours"], sub["ai_pct"], hint]
 			row.add_child(info)
 			
 			var actions := [["Approve", 0], ["Reject", 1], ["Ask+", 2], ["Flag", 3]]

@@ -6,11 +6,13 @@ const GAPPY_ACTOR = preload("res://scenes/room/gappy_actor.tscn")
 @onready var furniture_root: Node2D = $Furniture
 
 var _actors: Dictionary = {}
-
+var _modulate: CanvasModulate
 func _ready() -> void:
 	RosterManager.roster_changed.connect(_sync_actors)
 	_sync_actors()
 	ShopManager.furniture_bought.connect(_spawn_furniture)
+	_modulate = CanvasModulate.new()
+	add_child(_modulate)
 
 func _sync_actors() -> void:
 	for g in _actors.keys():
@@ -43,3 +45,12 @@ func _spawn_furniture(item: Dictionary) -> void:
 		randf_range(walkable_bounds.position.y, walkable_bounds.end.y)
 	)
 	furniture_root.add_child(spr)
+
+func _process(delta: float) -> void:
+	var p := GameState.get_day_progress()
+	if p < 0.6:
+		_modulate.color = Color.WHITE
+	elif p < 0.85:
+		_modulate.color = Color.WHITE.lerp(Color(1, 0.85, 0.72), (p-0.6) / 0.25)
+	else:
+		_modulate.color = Color(1, 0.85, 0.72).lerp(Color(0.58, 0.64, 0.88), (p - .85) / .15)

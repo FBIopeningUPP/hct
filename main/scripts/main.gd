@@ -157,3 +157,38 @@ func _check_ending() -> void:
 	if GameState.clout >= 1000 or ContractManager.missed_rent_streak >= 3:
 		_ending_shown = true
 		overlay_layer.add_child(ENDING_MODAL.instantiate())
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_SPACE:
+		if GameState.current_speed == GameState.Speed.PAUSED:
+			GameState.set_speed(GameState.Speed.NORMAL)
+		else:
+			GameState.set_speed(GameState.speed.PAUSED)
+	elif event.keycode == KEY_1:
+		GameState.set_speed(GameState.Speed.NORMAL)
+	elif event.keycode == KEY_2:
+		GameState.set_speed(GameState.Speed.FAST)
+	elif event.keycode == KEY_3:
+		GameState.set_speed(GameState.Speed.ULTRA)
+	elif event.keycode == KEY_E and overlay_layer.get_child_count() == 0:
+		var room := room_viewport.get_child(0)
+		var banana := room.find_child("Banana", true, false) as Node2D
+		if banana == null:
+			_open_contracts()
+			return
+		var desk := room.find_child("Desk", true, false) as Node2D
+		if desk and banana.global_position.distance_to(desk.global_position) < 32:
+			_open_contracts()
+			return
+		for child in room.find_child("Furniture", true, false).get_children():
+			if child.has_signal("clicked") and banana.global_position.distance_to(child.global_position) < 28:
+				_open_roster(false)
+				return
+		_open_shop()
+	elif event.keycode == KEY_ESCAPE and overlay_layer.get_child_count() > 0:
+		var top := overlay_layer.get_child(overlay_layer.get_child_count() - 1)
+		if top.has_method("_close"):
+			top._close()
+		
