@@ -2720,8 +2720,8 @@ region_rect = Rect2(48, 198, 6, 7)
 
 [resource]
 default_font = ExtResource("7_gc3a0")
-default_font_size = 6
-Button/font_sizes/font_size = 6
+default_font_size = 12
+Button/font_sizes/font_size = 12
 Button/styles/disabled = SubResource("StyleBoxTexture_dyv63")
 Button/styles/focus = SubResource("StyleBoxTexture_7f5tt")
 Button/styles/hover = SubResource("StyleBoxTexture_as4fx")

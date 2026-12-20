@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bqk1tl3scr33n"]
+
+[ext_resource type="Theme" uid="uid://b826k6lvqtor5" path="res://assets/ui/generic_dark/gdp_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="2_script"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0784314, 0.101961, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 24
+text = "HACK CLUB TYCOON"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.81, 0.88, 1)
+theme_override_font_sizes/font_size = 12
+text = "One kid. One laptop. $100k to ship weird things."
+horizontal_alignment = 1
+
+[node name="BtnContinue" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+text = "Continue"
+
+[node name="BtnNewRun" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+text = "New Run"
+
+[node name="BtnCredits" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+text = "Credits"

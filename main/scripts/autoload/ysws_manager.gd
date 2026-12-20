@@ -11,6 +11,12 @@ const THEMES: Array[Dictionary] = [
 	{ "name": "Ship a Hardware", "heat": 1.4},
 	{ "name": "Ship a Art", "heat": 1.4},
 	{ "name": "Ship something Weird", "heat": 1.4},
+	{ "name": "Ship a Zine", "heat": 1.1},
+	{ "name": "Ship a PCB", "heat": 1.5},
+	{ "name": "Ship a CLI Tool", "heat": 1.2},
+	{ "name": "Ship a Shader", "heat": 1.3},
+	{ "name": "Ship a Chrome Ext", "heat": 1.4},
+	{ "name": "Ship a Music Synth", "heat": 1.6},
 ]
 
 const PRIZES: Array[Dictionary] = [

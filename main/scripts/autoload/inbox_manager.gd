@@ -28,6 +28,8 @@ func add_message(title_text: String, body_text: String, reward_cash: int = 0, co
 	inbox_updated.emit()
 
 func capture_scrapbook(caption: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	var rv := get_tree().root.find_child("RoomViewport", true, false) as SubViewport
 	var img := rv.get_texture().get_image() if rv else get_viewport().get_texture().get_image()
 	if img == null:
