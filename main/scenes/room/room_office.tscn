@@ -1,29 +1,27 @@
 [gd_scene format=4 uid="uid://454ml6lg4t"]
 
-[ext_resource type="Texture2D" path="res://assets/environment/modern_interiors/16x16/Room_Builder_free_16x16.png" id="1_jtd2x"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Desk.png" id="2_dfsqr"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Chair.png" id="3_s5h4y"]
-[ext_resource type="Texture2D" path="res://assets/characters/modern_interiors/Adam_idle_anim_16x16.png" id="5_x5kej"]
-[ext_resource type="Script" path="res://scripts/room/founder.gd" id="6_founder"]
-[ext_resource type="Script" path="res://scripts/room/room_controller.gd" id="7_roomctrl"]
-[ext_resource type="Texture2D" path="res://assets/environment/interiors_props/rug_large.png" id="e1"]
-[ext_resource type="Texture2D" path="res://assets/environment/interiors_props/sofa_pink.png" id="e2"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Small-Table.png" id="e3"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Plant.png" id="e4"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Small-Sofa.png" id="e5"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Coffee-Machine.png" id="e6"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Water-Dispenser.png" id="e7"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Bin.png" id="e8"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Big-Office-Printer.png" id="e9"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Filing-Cabinet-Tall.png" id="e10"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Tall-Bookshelf.png" id="e11"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Papers.png" id="e12"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Folders.png" id="e13"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Wall-Note.png" id="e14"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Board.png" id="e15"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Wall-Graph.png" id="e16"]
-[ext_resource type="Texture2D" path="res://assets/environment/office_furniture/Wall-Clock.png" id="e17"]
-[ext_resource type="Texture2D" path="res://assets/environment/tiny_home_office/palette-1/day/sprites/shadow-32x10.png" id="e18"]
+[ext_resource type="Texture2D" uid="uid://s6qjx3ijydue" path="res://assets/environment/modern_interiors/16x16/Room_Builder_free_16x16.png" id="1_jtd2x"]
+[ext_resource type="Texture2D" uid="uid://ibq7a1rqda2g" path="res://assets/environment/office_furniture/Desk.png" id="2_dfsqr"]
+[ext_resource type="Texture2D" uid="uid://cu64h83mcmoj7" path="res://assets/environment/office_furniture/Chair.png" id="3_s5h4y"]
+[ext_resource type="Texture2D" uid="uid://1xmmlm10s5w2" path="res://assets/characters/modern_interiors/Adam_idle_anim_16x16.png" id="5_x5kej"]
+[ext_resource type="Script" uid="uid://dda0jvwah0bgc" path="res://scripts/room/founder.gd" id="6_founder"]
+[ext_resource type="Script" uid="uid://b5481x4rawtvk" path="res://scripts/room/room_controller.gd" id="7_roomctrl"]
+[ext_resource type="Texture2D" uid="uid://bfr6eequcqqcj" path="res://assets/environment/interiors_props/rug_large.png" id="e1"]
+[ext_resource type="Texture2D" uid="uid://c402afii0yg0q" path="res://assets/environment/interiors_props/sofa_pink.png" id="e2"]
+[ext_resource type="Texture2D" uid="uid://bs0hhuvlxjytr" path="res://assets/environment/office_furniture/Small-Table.png" id="e3"]
+[ext_resource type="Texture2D" uid="uid://1xutrv6a0stl" path="res://assets/environment/office_furniture/Big-Plant.png" id="e4"]
+[ext_resource type="Texture2D" uid="uid://b1w7a0d3xg5va" path="res://assets/environment/office_furniture/Small-Sofa.png" id="e5"]
+[ext_resource type="Texture2D" uid="uid://d4lnoyxllq1ve" path="res://assets/environment/office_furniture/Coffee-Machine.png" id="e6"]
+[ext_resource type="Texture2D" uid="uid://4q1kea82bjd6" path="res://assets/environment/office_furniture/Water-Dispenser.png" id="e7"]
+[ext_resource type="Texture2D" uid="uid://41ta5eh0yg8w" path="res://assets/environment/office_furniture/Bin.png" id="e8"]
+[ext_resource type="Texture2D" uid="uid://c1ydf80l4axhi" path="res://assets/environment/office_furniture/Big-Office-Printer.png" id="e9"]
+[ext_resource type="Texture2D" uid="uid://ca3yl0ovahjww" path="res://assets/environment/office_furniture/Filing-Cabinet-Tall.png" id="e10"]
+[ext_resource type="Texture2D" uid="uid://c5oht82sngw0p" path="res://assets/environment/office_furniture/Tall-Bookshelf.png" id="e11"]
+[ext_resource type="Texture2D" uid="uid://df3oh0oghnmof" path="res://assets/environment/office_furniture/Wall-Note.png" id="e14"]
+[ext_resource type="Texture2D" uid="uid://b3x8ivjyvogrq" path="res://assets/environment/office_furniture/Board.png" id="e15"]
+[ext_resource type="Texture2D" uid="uid://by0hgglyehlom" path="res://assets/environment/office_furniture/Wall-Graph.png" id="e16"]
+[ext_resource type="Texture2D" uid="uid://dhmrsjwhktuyo" path="res://assets/environment/office_furniture/Wall-Clock.png" id="e17"]
+[ext_resource type="Texture2D" uid="uid://hpltbemyido8" path="res://assets/environment/tiny_home_office/palette-1/day/sprites/shadow-32x10.png" id="e18"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_188sv"]
 texture = ExtResource("1_jtd2x")
@@ -274,11 +272,11 @@ texture = ExtResource("1_jtd2x")
 [sub_resource type="TileSet" id="TileSet_n782w"]
 sources/0 = SubResource("TileSetAtlasSource_188sv")
 
-[node name="RoomOffice" type="Node2D"]
+[node name="RoomOffice" type="Node2D" unique_id=1795643528]
 script = ExtResource("7_roomctrl")
 walkable_bounds = Rect2(20, 48, 220, 110)
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=344633356]
 z_index = -10
 offset_left = -500.0
 offset_top = -500.0
@@ -286,181 +284,183 @@ offset_right = 756.0
 offset_bottom = 740.0
 color = Color(0.0784314, 0.0862745, 0.109804, 1)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=10025009]
 position = Vector2(128, 120)
 
-[node name="FloorWalls" type="TileMapLayer" parent="."]
+[node name="FloorWalls" type="TileMapLayer" parent="." unique_id=210759703]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAABMAAAABAAAAAAABABMAAAACAAAAAAABABMAAAADAAAAAAABABMAAAAEAAAAAAABABMAAAAFAAAAAAABABMAAAAGAAAAAAABABMAAAAHAAAAAAABABMAAAAIAAAAAAABABMAAAAJAAAAAAABABMAAAAKAAAAAAABABMAAAALAAAAAAABABMAAAAMAAAAAAABABMAAAANAAAAAAABABMAAAAOAAAAAAABABMAAAAPAAAAAAACABMAAAAAAAEAAAAAABQAAAABAAEAAAABABQAAAACAAEAAAABABQAAAADAAEAAAABABQAAAAEAAEAAAABABQAAAAFAAEAAAABABQAAAAGAAEAAAABABQAAAAHAAEAAAABABQAAAAIAAEAAAABABQAAAAJAAEAAAABABQAAAAKAAEAAAABABQAAAALAAEAAAABABQAAAAMAAEAAAABABQAAAANAAEAAAABABQAAAAOAAEAAAABABQAAAAPAAEAAAACABQAAAAAAAIAAAALAAsAAAABAAIAAAALAAsAAAACAAIAAAALAAsAAAADAAIAAAALAAsAAAAEAAIAAAALAAsAAAAFAAIAAAALAAsAAAAGAAIAAAALAAsAAAAHAAIAAAALAAsAAAAIAAIAAAALAAsAAAAJAAIAAAALAAsAAAAKAAIAAAALAAsAAAALAAIAAAALAAsAAAAMAAIAAAALAAsAAAANAAIAAAALAAsAAAAOAAIAAAALAAsAAAAPAAIAAAALAAsAAAAAAAMAAAALAAsAAAABAAMAAAALAAsAAAACAAMAAAALAAsAAAADAAMAAAALAAsAAAAEAAMAAAALAAsAAAAFAAMAAAALAAsAAAAGAAMAAAALAAsAAAAHAAMAAAALAAsAAAAIAAMAAAALAAsAAAAJAAMAAAALAAsAAAAKAAMAAAALAAsAAAALAAMAAAALAAsAAAAMAAMAAAALAAsAAAANAAMAAAALAAsAAAAOAAMAAAALAAsAAAAPAAMAAAALAAsAAAAAAAQAAAALAAsAAAABAAQAAAALAAsAAAACAAQAAAALAAsAAAADAAQAAAALAAsAAAAEAAQAAAALAAsAAAAFAAQAAAALAAsAAAAGAAQAAAALAAsAAAAHAAQAAAALAAsAAAAIAAQAAAALAAsAAAAJAAQAAAALAAsAAAAKAAQAAAALAAsAAAALAAQAAAALAAsAAAAMAAQAAAALAAsAAAANAAQAAAALAAsAAAAOAAQAAAALAAsAAAAPAAQAAAALAAsAAAAAAAUAAAALAAsAAAABAAUAAAALAAsAAAACAAUAAAALAAsAAAADAAUAAAALAAsAAAAEAAUAAAALAAsAAAAFAAUAAAALAAsAAAAGAAUAAAALAAsAAAAHAAUAAAALAAsAAAAIAAUAAAALAAsAAAAJAAUAAAALAAsAAAAKAAUAAAALAAsAAAALAAUAAAALAAsAAAAMAAUAAAALAAsAAAANAAUAAAALAAsAAAAOAAUAAAALAAsAAAAPAAUAAAALAAsAAAAAAAYAAAALAAsAAAABAAYAAAALAAsAAAACAAYAAAALAAsAAAADAAYAAAALAAsAAAAEAAYAAAALAAsAAAAFAAYAAAALAAsAAAAGAAYAAAALAAsAAAAHAAYAAAALAAsAAAAIAAYAAAALAAsAAAAJAAYAAAALAAsAAAAKAAYAAAALAAsAAAALAAYAAAALAAsAAAAMAAYAAAALAAsAAAANAAYAAAALAAsAAAAOAAYAAAALAAsAAAAPAAYAAAALAAsAAAAAAAcAAAALAAsAAAABAAcAAAALAAsAAAACAAcAAAALAAsAAAADAAcAAAALAAsAAAAEAAcAAAALAAsAAAAFAAcAAAALAAsAAAAGAAcAAAALAAsAAAAHAAcAAAALAAsAAAAIAAcAAAALAAsAAAAJAAcAAAALAAsAAAAKAAcAAAALAAsAAAALAAcAAAALAAsAAAAMAAcAAAALAAsAAAANAAcAAAALAAsAAAAOAAcAAAALAAsAAAAPAAcAAAALAAsAAAAAAAgAAAALAAsAAAABAAgAAAALAAsAAAACAAgAAAALAAsAAAADAAgAAAALAAsAAAAEAAgAAAALAAsAAAAFAAgAAAALAAsAAAAGAAgAAAALAAsAAAAHAAgAAAALAAsAAAAIAAgAAAALAAsAAAAJAAgAAAALAAsAAAAKAAgAAAALAAsAAAALAAgAAAALAAsAAAAMAAgAAAALAAsAAAANAAgAAAALAAsAAAAOAAgAAAALAAsAAAAPAAgAAAALAAsAAAAAAAkAAAALAAsAAAABAAkAAAALAAsAAAACAAkAAAALAAsAAAADAAkAAAALAAsAAAAEAAkAAAALAAsAAAAFAAkAAAALAAsAAAAGAAkAAAALAAsAAAAHAAkAAAALAAsAAAAIAAkAAAALAAsAAAAJAAkAAAALAAsAAAAKAAkAAAALAAsAAAALAAkAAAALAAsAAAAMAAkAAAALAAsAAAANAAkAAAALAAsAAAAOAAkAAAALAAsAAAAPAAkAAAALAAsAAAAAAAoAAAALAAsAAAABAAoAAAALAAsAAAACAAoAAAALAAsAAAADAAoAAAALAAsAAAAEAAoAAAALAAsAAAAFAAoAAAALAAsAAAAGAAoAAAALAAsAAAAHAAoAAAALAAsAAAAIAAoAAAALAAsAAAAJAAoAAAALAAsAAAAKAAoAAAALAAsAAAALAAoAAAALAAsAAAAMAAoAAAALAAsAAAANAAoAAAALAAsAAAAOAAoAAAALAAsAAAAPAAoAAAALAAsAAAAAAAsAAAALAAsAAAABAAsAAAALAAsAAAACAAsAAAALAAsAAAADAAsAAAALAAsAAAAEAAsAAAALAAsAAAAFAAsAAAALAAsAAAAGAAsAAAALAAsAAAAHAAsAAAALAAsAAAAIAAsAAAALAAsAAAAJAAsAAAALAAsAAAAKAAsAAAALAAsAAAALAAsAAAALAAsAAAAMAAsAAAALAAsAAAANAAsAAAALAAsAAAAOAAsAAAALAAsAAAAPAAsAAAALAAsAAAAAAAwAAAALAAsAAAABAAwAAAALAAsAAAACAAwAAAALAAsAAAADAAwAAAALAAsAAAAEAAwAAAALAAsAAAAFAAwAAAALAAsAAAAGAAwAAAALAAsAAAAHAAwAAAALAAsAAAAIAAwAAAALAAsAAAAJAAwAAAALAAsAAAAKAAwAAAALAAsAAAALAAwAAAALAAsAAAAMAAwAAAALAAsAAAANAAwAAAALAAsAAAAOAAwAAAALAAsAAAAPAAwAAAALAAsAAAAAAA0AAAALAAsAAAABAA0AAAALAAsAAAACAA0AAAALAAsAAAADAA0AAAALAAsAAAAEAA0AAAALAAsAAAAFAA0AAAALAAsAAAAGAA0AAAALAAsAAAAHAA0AAAALAAsAAAAIAA0AAAALAAsAAAAJAA0AAAALAAsAAAAKAA0AAAALAAsAAAALAA0AAAALAAsAAAAMAA0AAAALAAsAAAANAA0AAAALAAsAAAAOAA0AAAALAAsAAAAPAA0AAAALAAsAAAAAAA4AAAALAAsAAAABAA4AAAALAAsAAAACAA4AAAALAAsAAAADAA4AAAALAAsAAAAEAA4AAAALAAsAAAAFAA4AAAALAAsAAAAGAA4AAAALAAsAAAAHAA4AAAALAAsAAAAIAA4AAAALAAsAAAAJAA4AAAALAAsAAAAKAA4AAAALAAsAAAALAA4AAAALAAsAAAAMAA4AAAALAAsAAAANAA4AAAALAAsAAAAOAA4AAAALAAsAAAAPAA4AAAALAAsAAAA=")
 tile_set = SubResource("TileSet_n782w")
 
-[node name="Shadows" type="Node2D" parent="."]
+[node name="Shadows" type="Node2D" parent="." unique_id=1301760962]
 z_index = -1
 
-[node name="desk_shadow1" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow1" type="Sprite2D" parent="Shadows" unique_id=1244636233]
 position = Vector2(56, 96)
 texture = ExtResource("e18")
 
-[node name="desk_shadow2" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow2" type="Sprite2D" parent="Shadows" unique_id=1450562291]
 position = Vector2(104, 96)
 texture = ExtResource("e18")
 
-[node name="desk_shadow3" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow3" type="Sprite2D" parent="Shadows" unique_id=908053636]
 position = Vector2(56, 136)
 texture = ExtResource("e18")
 
-[node name="desk_shadow4" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow4" type="Sprite2D" parent="Shadows" unique_id=548768725]
 position = Vector2(104, 136)
 texture = ExtResource("e18")
 
-[node name="desk_shadow5" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow5" type="Sprite2D" parent="Shadows" unique_id=2024319040]
 position = Vector2(152, 96)
 texture = ExtResource("e18")
 
-[node name="desk_shadow6" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow6" type="Sprite2D" parent="Shadows" unique_id=508528632]
 position = Vector2(200, 96)
 texture = ExtResource("e18")
 
-[node name="desk_shadow7" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow7" type="Sprite2D" parent="Shadows" unique_id=856877326]
 position = Vector2(152, 136)
 texture = ExtResource("e18")
 
-[node name="desk_shadow8" type="Sprite2D" parent="Shadows"]
+[node name="desk_shadow8" type="Sprite2D" parent="Shadows" unique_id=1783328305]
 position = Vector2(200, 136)
 texture = ExtResource("e18")
 
-[node name="Rugs" type="Node2D" parent="."]
+[node name="Rugs" type="Node2D" parent="." unique_id=1422086770]
 
-[node name="rug_lounge" type="Sprite2D" parent="Rugs"]
+[node name="rug_lounge" type="Sprite2D" parent="Rugs" unique_id=976818898]
 position = Vector2(80, 198)
 texture = ExtResource("e1")
 
-[node name="WallDecor" type="Node2D" parent="."]
+[node name="WallDecor" type="Node2D" parent="." unique_id=1018661878]
 z_index = 1
 
-[node name="wall_note" type="Sprite2D" parent="WallDecor"]
+[node name="wall_note" type="Sprite2D" parent="WallDecor" unique_id=1081775056]
 position = Vector2(30, 22)
 texture = ExtResource("e14")
 
-[node name="board" type="Sprite2D" parent="WallDecor"]
+[node name="board" type="Sprite2D" parent="WallDecor" unique_id=27813331]
 position = Vector2(80, 24)
 texture = ExtResource("e15")
 
-[node name="wall_graph" type="Sprite2D" parent="WallDecor"]
+[node name="wall_graph" type="Sprite2D" parent="WallDecor" unique_id=1038772208]
 position = Vector2(176, 24)
 texture = ExtResource("e16")
 
-[node name="wall_clock" type="Sprite2D" parent="WallDecor"]
+[node name="wall_clock" type="Sprite2D" parent="WallDecor" unique_id=855038708]
 position = Vector2(228, 22)
 texture = ExtResource("e17")
 
-[node name="Furniture" type="Node2D" parent="."]
+[node name="Furniture" type="Node2D" parent="." unique_id=1924385937]
 y_sort_enabled = true
 
-[node name="Desk1" type="Sprite2D" parent="Furniture"]
+[node name="Desk1" type="Sprite2D" parent="Furniture" unique_id=1344289663]
 position = Vector2(56, 80)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair1" type="Sprite2D" parent="Furniture"]
+[node name="Chair1" type="Sprite2D" parent="Furniture" unique_id=258239544]
 position = Vector2(56, 89)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk2" type="Sprite2D" parent="Furniture"]
+[node name="Desk2" type="Sprite2D" parent="Furniture" unique_id=418426760]
 position = Vector2(104, 80)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair2" type="Sprite2D" parent="Furniture"]
+[node name="Chair2" type="Sprite2D" parent="Furniture" unique_id=624125966]
 position = Vector2(104, 89)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk3" type="Sprite2D" parent="Furniture"]
+[node name="Desk3" type="Sprite2D" parent="Furniture" unique_id=623880787]
 position = Vector2(56, 120)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair3" type="Sprite2D" parent="Furniture"]
+[node name="Chair3" type="Sprite2D" parent="Furniture" unique_id=518760246]
 position = Vector2(56, 129)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk4" type="Sprite2D" parent="Furniture"]
+[node name="Desk4" type="Sprite2D" parent="Furniture" unique_id=327609658]
 position = Vector2(104, 120)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair4" type="Sprite2D" parent="Furniture"]
+[node name="Chair4" type="Sprite2D" parent="Furniture" unique_id=590888702]
 position = Vector2(104, 129)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk5" type="Sprite2D" parent="Furniture"]
+[node name="Desk5" type="Sprite2D" parent="Furniture" unique_id=842822983]
 position = Vector2(152, 80)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair5" type="Sprite2D" parent="Furniture"]
+[node name="Chair5" type="Sprite2D" parent="Furniture" unique_id=1871107978]
 position = Vector2(152, 89)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk6" type="Sprite2D" parent="Furniture"]
+[node name="Desk6" type="Sprite2D" parent="Furniture" unique_id=1981157115]
 position = Vector2(200, 80)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair6" type="Sprite2D" parent="Furniture"]
+[node name="Chair6" type="Sprite2D" parent="Furniture" unique_id=57455331]
 position = Vector2(200, 89)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk7" type="Sprite2D" parent="Furniture"]
+[node name="Desk7" type="Sprite2D" parent="Furniture" unique_id=2121974642]
 position = Vector2(152, 120)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair7" type="Sprite2D" parent="Furniture"]
+[node name="Chair7" type="Sprite2D" parent="Furniture" unique_id=741597614]
 position = Vector2(152, 129)
 texture = ExtResource("3_s5h4y")
 
-[node name="Desk8" type="Sprite2D" parent="Furniture"]
+[node name="Desk8" type="Sprite2D" parent="Furniture" unique_id=1733165536]
 position = Vector2(200, 120)
 texture = ExtResource("2_dfsqr")
 
-[node name="Chair8" type="Sprite2D" parent="Furniture"]
+[node name="Chair8" type="Sprite2D" parent="Furniture" unique_id=358596151]
 position = Vector2(200, 129)
 texture = ExtResource("3_s5h4y")
 
-[node name="sofa_pink" type="Sprite2D" parent="Furniture"]
-position = Vector2(60, 204)
+[node name="sofa_pink" type="Sprite2D" parent="Furniture" unique_id=1918198846]
+position = Vector2(81, 176)
 texture = ExtResource("e2")
 
-[node name="coffee_table" type="Sprite2D" parent="Furniture"]
-position = Vector2(122, 202)
+[node name="coffee_table" type="Sprite2D" parent="Furniture" unique_id=804582804]
+position = Vector2(77.00001, 197)
+scale = Vector2(1.4901171, 1)
 texture = ExtResource("e3")
 
-[node name="big_plant" type="Sprite2D" parent="Furniture"]
-position = Vector2(158, 204)
+[node name="big_plant" type="Sprite2D" parent="Furniture" unique_id=1333905563]
+position = Vector2(119, 188)
 texture = ExtResource("e4")
 
-[node name="armchair" type="Sprite2D" parent="Furniture"]
-position = Vector2(32, 180)
+[node name="armchair" type="Sprite2D" parent="Furniture" unique_id=613126552]
+position = Vector2(44, 185)
+scale = Vector2(1, 0.8)
 texture = ExtResource("e5")
 
-[node name="coffee" type="Sprite2D" parent="Furniture"]
-position = Vector2(232, 56)
+[node name="coffee" type="Sprite2D" parent="Furniture" unique_id=995000780]
+position = Vector2(225, 46)
 texture = ExtResource("e6")
 
-[node name="water" type="Sprite2D" parent="Furniture"]
-position = Vector2(208, 58)
+[node name="water" type="Sprite2D" parent="Furniture" unique_id=726775882]
+position = Vector2(208, 38)
 texture = ExtResource("e7")
 
-[node name="bin" type="Sprite2D" parent="Furniture"]
+[node name="bin" type="Sprite2D" parent="Furniture" unique_id=1610193233]
 position = Vector2(246, 90)
 texture = ExtResource("e8")
 
-[node name="printer" type="Sprite2D" parent="Furniture"]
-position = Vector2(206, 204)
+[node name="printer" type="Sprite2D" parent="Furniture" unique_id=2048036885]
+position = Vector2(191, 195)
 texture = ExtResource("e9")
 
-[node name="filing" type="Sprite2D" parent="Furniture"]
-position = Vector2(240, 204)
+[node name="filing" type="Sprite2D" parent="Furniture" unique_id=644062053]
+position = Vector2(229, 172)
 texture = ExtResource("e10")
 
-[node name="bookshelf" type="Sprite2D" parent="Furniture"]
+[node name="bookshelf" type="Sprite2D" parent="Furniture" unique_id=34567577]
 position = Vector2(240, 172)
 texture = ExtResource("e11")
 
-[node name="Banana" type="Sprite2D" parent="Furniture"]
+[node name="Banana" type="Sprite2D" parent="Furniture" unique_id=668654248]
 position = Vector2(128, 150)
 texture = ExtResource("5_x5kej")
 hframes = 24
