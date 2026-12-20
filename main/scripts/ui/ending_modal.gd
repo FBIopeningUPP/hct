@@ -36,17 +36,20 @@ func _build_ending() -> void:
 	]
 	content_box.add_child(lbl)
 
+	var btn_keep := Button.new()
+	btn_keep.text = "Keep Playing"
+	btn_keep.pressed.connect(func():
+		GameState.pop_decision_lock()
+		queue_free()
+	)
+	content_box.add_child(btn_keep)
+
 	var btn_ng := Button.new()
 	btn_ng.text = "New Game+ (Reset Run)"
 	btn_ng.pressed.connect(func():
 		GameState.pop_decision_lock()
-		GameState.cash = 150
-		GameState.total_earned = 0
-		GameState.clout = 0
-		GameState.community = 80
-		GameState.org_level = 1
-		GameState.week = 1
-		GameState.day = 0
+		SaveManager.new_game()
 		get_tree().reload_current_scene()
 	)
 	content_box.add_child(btn_ng)
+	SaveManager.save_game()

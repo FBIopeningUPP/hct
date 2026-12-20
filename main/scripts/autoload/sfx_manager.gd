@@ -2,7 +2,7 @@ extends Node
 
 var _player: AudioStreamPlayer
 var _playback: AudioStreamGeneratorPlayback
-
+var muted: bool = false
 func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	var gen := AudioStreamGenerator.new()
@@ -35,3 +35,7 @@ func play_click() -> void:
 func play_cash() -> void:
 	play_tone(880, 0.07)
 	play_tone(1320, 0.07)
+
+func toggle_mute() -> void:
+	muted = not muted
+	AudioServer.set_bus_mute(0, muted)

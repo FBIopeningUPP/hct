@@ -50,7 +50,8 @@ func _ready() -> void:
 	YswsManager.ysws_disaster.connect(_on_ysws_disaster)
 	if GameState.week == 1 and GameState.day == 0 and GameState.total_earned == 0:
 		_show_notice("Controls", "WASD / Arrows: Move Banana\nE: interact (Desk / Gappie / Shop)\nSpace: Pause / Resume\n1 / 2 / 3: Speed 1x / 2x / 4x\nEsc: Close Modal")
-
+	get_tree().set_auto_accept_quit(false)
+		
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)
 	_show_notice("Level Up! Lv.%d %s" % [new_level,level_name], "New systems unlocked in your bottom dock!")
@@ -194,4 +195,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var top := overlay_layer.get_child(overlay_layer.get_child_count() - 1)
 		if top.has_method("_close"):
 			top._close()
+	elif event.keycode == KEY_M:
+		SfxManager.toggle_mute()
 		
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		SaveManager.save_game()
+		get_tree().quit()
