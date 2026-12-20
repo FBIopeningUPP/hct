@@ -42,8 +42,8 @@ func _refresh() -> void:
 			
 			if msg["reward_cash"] > 0 and not msg["claimed"]:
 				var pitch_row := HBoxContainer.new()
-				pitch_row.add_theme_constant_override("sepration", 0)
-				var pithces := [
+				pitch_row.add_theme_constant_override("separation", 0)
+				var pitches := [
 					["Honest ($%d)" % msg["reward_cash"], 1, -3],
 					["Convincing ($%d)" % int(msg["reward_cash"] * 1.25), 1.25, -5],
 					["Degen ($%d)" % int(msg["reward_cash"] * 1.5), 1.6, -10],
@@ -59,6 +59,7 @@ func _refresh() -> void:
 						_refresh()
 					)
 					pitch_row.add_child(btn)
+				list.add_child(pitch_row)
 			list.add_child(HSeparator.new())
 	
 	elif _mode == "scrapbook":
@@ -102,14 +103,10 @@ func _refresh() -> void:
 			btn.disabled = GameState.cash < t[1]
 			btn.pressed.connect(func():
 				GameState.cash -= t[1]
-				btn.pressed.connect(func():
-					GameState.cash -= t[1]
-					var em := EVENT_MODAL.instantiate()
-					get_parent().add_child(em)
-					em.setup(t[0], t[2])
-					_close()
-				)
-				_refresh()
+				var em := EVENT_MODAL.instantiate()
+				em.setup(t[0], t[2])
+				get_parent().add_child(em)
+				_close()
 			)
 			row.add_child(btn)
 			list.add_child(row)

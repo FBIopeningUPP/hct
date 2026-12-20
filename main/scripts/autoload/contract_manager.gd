@@ -121,8 +121,6 @@ func _make_random_contract(level: int) -> ContractData:
 		},
 	]
 	
-	var pick: Dictionary = pool.pick_random()
-	
 	if RosterManager.team.size() >= 3 and level >= 3:
 		pool.append({
 			"client": "MegaCorp",
@@ -147,6 +145,7 @@ func _make_random_contract(level: int) -> ContractData:
 			"flag": "Agency Contract (3+ Gappies)",
 		})
 	
+	var pick: Dictionary = pool.pick_random()
 	var c := ContractData.new()
 	c.id = "c_%d_%d" % [Time.get_ticks_msec(), randi() % 1000]
 	c.client_name = pick["client"]

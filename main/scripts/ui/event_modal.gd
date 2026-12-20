@@ -1,7 +1,7 @@
 extends PanelContainer
 
 @onready var title_label: Label = $MarginContainer/VBoxContainer/Header/TitleLabel
-@onready var btn_close: Button = $MarginContainer/VBoxContianer/Header/BtnClose
+@onready var btn_close: Button = $MarginContainer/VBoxContainer/Header/BtnClose
 @onready var content_box: VBoxContainer = $MarginContainer/VBoxContainer/ContentBox
 
 var _event_name: String = "Meetup"
@@ -83,7 +83,7 @@ func _beat_3_incident() -> void:
 	content_box.add_child(lbl)
 	
 	var btn_fix := Button.new()
-	btn_fix.test = "Hotspot + Reboot router"
+	btn_fix.text = "Hotspot + Reboot router"
 	btn_fix.pressed.connect(func():
 		SfxManager.play_click()
 		_beat_4_demos()

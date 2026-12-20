@@ -28,7 +28,10 @@ func add_message(title_text: String, body_text: String, reward_cash: int = 0, co
 	inbox_updated.emit()
 
 func capture_scrapbook(caption: String) -> void:
-	var img := get_viewport().get_texture().get_image()
+	var vp_tex := get_viewport().get_texture()
+	if vp_tex == null:
+		return
+	var img := vp_tex.get_image()
 	if img == null:
 		return
 	var tex := ImageTexture.create_from_image(img)

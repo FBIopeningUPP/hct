@@ -84,7 +84,7 @@ func _on_day_passed(_week: int, _day: int) -> void:
 			"trust": randf_range(1.5, 3.8) if is_slop else randf_range(5, 9.5),
 		})
 		if randf() < 0.15:
-			ysws_disaster.emit(ysws, ["out of stock", "audit_200h", "sponsor_rename"].pick_random())
+			ysws_disaster.emit(ysws, ["out_of_stock", "audit_200h", "sponsor_rename"].pick_random())
 	if not active_programs.is_empty():
 		ysws_updated.emit()
 

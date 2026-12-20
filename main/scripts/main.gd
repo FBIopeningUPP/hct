@@ -133,6 +133,7 @@ func _on_room_upgraded(new_tier: int, tier_name: String) -> void:
 		for child in room_viewport.get_children():
 			child.queue_free()
 		var scene := load(ROOM_SCENES[new_tier])
+		room_viewport.add_child(scene.instantiate())
 	
 	if mat:
 		var tw2 := create_tween()

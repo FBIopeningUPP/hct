@@ -28,3 +28,10 @@ func play_tone(freq: float, duration: float) -> void:
 		var sample := sin(phase * TAU) * env * 0.4
 		_playback.push_frame(Vector2(sample, sample))
 		phase = fmod(phase + inc, 1)
+
+func play_click() -> void:
+	play_tone(520, 0.05)
+
+func play_cash() -> void:
+	play_tone(880, 0.07)
+	play_tone(1320, 0.07)

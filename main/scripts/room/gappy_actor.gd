@@ -1,5 +1,5 @@
 extends Node2D
-
+signal clicked(gappy: GappyData)
 const WALKS_SPEED: float = 28
 const ANIM_FPS: float = 6
 
@@ -13,6 +13,12 @@ var _target: Vector2
 var _wait_timer: float = 1
 var _anim_timer: float = 0
 var _frame_col: int = 0
+
+func _ready() -> void:
+	$ClickArea.pressed.connect(func():
+		if data:
+			clicked.emit(data)
+	)
 
 func setup(gappy_data: GappyData, bounds: Rect2) -> void:
 	data = gappy_data

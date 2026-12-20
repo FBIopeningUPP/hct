@@ -23,6 +23,14 @@ func _sync_actors() -> void:
 			furniture_root.add_child(actor)
 			actor.position = walkable_bounds.get_center()
 			actor.setup(g, walkable_bounds)
+			actor.clicked.connect(func(gd: GappyData):
+				InboxManager.add_message(
+					"%s (%s)" % [g.gappy_name, g.get_title()],
+					"B:%d D:%d T:%d C:%d | Quirk: %s | Energy: %d/%d | Morale: %d%%" % [
+						gd.build, gd.design, gd.talk, gd.care, gd.quirk, gd.energy, gd.max_energy, gd.morale
+					] 
+				)
+			)
 			_actors[g] = actor
 
 func _spawn_furniture(item: Dictionary) -> void:

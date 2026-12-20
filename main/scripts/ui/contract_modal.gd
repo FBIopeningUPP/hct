@@ -91,7 +91,7 @@ func _show_beat_1() -> void:
 				st = g.design
 			elif _active_contract.required_stat == ContractData.StatType.TALK:
 				st = g.talk
-			lead_opt.add_item("Lead: %s (Stat %d -> %.2fx)" % [g.gappy_name, st, 1 + st + 0.05])
+			lead_opt.add_item("Lead: %s (Stat %d -> %.2fx)" % [g.gappy_name, st, 1.0 + st * 0.5])
 		lead_opt.item_selected.connect(func(idx: int):
 			if idx == 0:
 				_stat_bonus = 1

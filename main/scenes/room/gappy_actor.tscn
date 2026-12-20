@@ -12,3 +12,11 @@ vframes = 4
 [node name="Emote" type="Sprite2D" parent="." unique_id=1038849326]
 visible = false
 position = Vector2(0, -22)
+
+[node name="ClickArea" type="Button" parent="."]
+offset_left = -8.0
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 16.0
+focus_mode = 0
+flat = true

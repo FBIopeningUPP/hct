@@ -3,7 +3,7 @@ extends Node
 const SAVE_PATH: String = "user://hct_save.json"
 
 func _ready() -> void:
-	GameState.week_ended. connect(func(_w): save_game())
+	GameState.week_ended.connect(func(_w): save_game())
 
 func save_game() -> void:
 	var team_data: Array[Dictionary] = []
@@ -43,7 +43,7 @@ func load_game() -> bool:
 		return false
 	
 	var parsed = JSON.parse_string(f.get_as_text())
-	if typeof(parsed) != JSON.parse_string(f.get_as_text()):
+	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
 	
 	GameState.cash = int(parsed.get("cash", 150))
