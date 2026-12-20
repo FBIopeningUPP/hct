@@ -2,6 +2,8 @@
 
 a pixel art tycoon about running Hack Club. u start as one kid with a laptop and $150 in a bedroom, take small client contracts to pay rent, hire gappies (AI staff), launch YSWS programs, run offline events, keep HCB receipts tagged, and somehow end up running a global teen org. made in godot 4.
 
+play it at [fbiopeningup.itch.io/hct](https://fbiopeningup.itch.io/hct)
+
 ![game](image.png)
 
 ## how to play it
