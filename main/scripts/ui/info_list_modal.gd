@@ -41,15 +41,24 @@ func _refresh() -> void:
 			list.add_child(lbl)
 			
 			if msg["reward_cash"] > 0 and not msg["claimed"]:
-				var btn := Button.new()
-				btn.text = "Accept $%d" % msg["reward_cash"]
-				btn.pressed.connect(func():
-					msg["claimed"] = true
-					GameState.add_cash(msg["reward_cash"])
-					GameState.community += msg["community_delta"]
-					_refresh()
-				)
-				list.add_child(btn)
+				var pitch_row := HBoxContainer.new()
+				pitch_row.add_theme_constant_override("sepration", 0)
+				var pithces := [
+					["Honest ($%d)" % msg["reward_cash"], 1, -3],
+					["Convincing ($%d)" % int(msg["reward_cash"] * 1.25), 1.25, -5],
+					["Degen ($%d)" % int(msg["reward_cash"] * 1.5), 1.6, -10],
+				]
+				for p in pitches:
+					var btn := Button.new()
+					btn.text = p[0]
+					btn.pressed.connect(func():
+						msg["claimed"] = true
+						GameState.add_cash(int(msg["reward_cash"] * p[1]))
+						GameState.community += p[2]
+						SfxManager.play_cash()
+						_refresh()
+					)
+					pitch_row.add_child(btn)
 			list.add_child(HSeparator.new())
 	
 	elif _mode == "scrapbook":

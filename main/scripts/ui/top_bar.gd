@@ -36,6 +36,13 @@ func _refresh_stats() -> void:
 	cash_label.text = "$%d" % GameState.cash
 	clout_label.text = "Clout: %d" % GameState.clout
 	community_label.text = "Vibe: %d%%" % GameState.community
+	if GameState.community >= 70:
+		community_label.add_theme_color_override("font_color", Color(0.55, 0.95, 0.65))
+	elif GameState.community >= 40:
+		community_label.add_theme_color_override("font_color", Color(1, 0.82, 0.45))
+	else:
+		community_label.add_theme_color_override("font_color", Color(1, 0.4, 0.4))
+		community_label.text = "Vibe: %d%% (CORP)" % GameState.community
 	level_label.text = "Lv.%d %s" % [GameState.org_level, GameState.get_org_level_name()]
 
 func _refresh_time(week: int, _day: int) -> void:

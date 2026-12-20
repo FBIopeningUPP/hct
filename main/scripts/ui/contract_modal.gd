@@ -12,7 +12,7 @@ var _bugs_left: int = 0
 var _bug_timer: float = 0
 var _bug_bar: ProgressBar = null
 var _bug_active: bool = false
-
+var _stat_bonus: float = 1
 func _ready() -> void:
 	GameState.push_decision_lock()
 	btn_close.pressed.connect(_close)
@@ -80,6 +80,31 @@ func _show_beat_1() -> void:
 	ask.text = _active_contract.ask_text
 	ask.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content_box.add_child(ask)
+	
+	_stat_bonus = 1
+	if not RosterManager.team.is_empty():
+		var lead_opt := OptionButton.new()
+		lead_opt.add_item("Lead: Banana (Founder, 1x)")
+		for g in RosterManager.team:
+			var st := g.build
+			if _active_contract.required_stat == ContractData.StatType.DESIGN:
+				st = g.design
+			elif _active_contract.required_stat == ContractData.StatType.TALK:
+				st = g.talk
+			lead_opt.add_item("Lead: %s (Stat %d -> %.2fx)" % [g.gappy_name, st, 1 + st + 0.05])
+		lead_opt.item_selected.connect(func(idx: int):
+			if idx == 0:
+				_stat_bonus = 1
+			else:
+				var g: GappyData = RosterManager.team[idx - 1]
+				var st := g.build
+				if _active_contract.required_stat == ContractData.StatType.DESIGN:
+					st = g.design
+				elif _active_contract.required_stat == ContractData.StatType.TALK:
+					st = g.talk
+				_stat_bonus = 1 + st * 0.5
+		)
+		content_box.add_child(lead_opt)
 	
 	var choices := [
 		["Safe & Clean (100% pay, low risk)", 1, 0.05],
@@ -164,11 +189,11 @@ func _show_result(squashed_bug: bool) -> void:
 		clout_gain = -5
 		summary = "Nightmare! Client ghosted half the invoice.\n+$%d | %d Clout" % [final_pay, clout_gain]
 	elif _reply_good and squashed_bug:
-		final_pay = int(final_pay * _approach_mult * 1.15)
+		final_pay = int(final_pay * _approach_mult * _stat_bonus * 1.15)
 		clout_gain = 10
 		summary = "Perfect! Client loved it and tipped!\n+$%d | +%d Clout" % [final_pay, clout_gain]
 	else:
-		final_pay = int(final_pay * _approach_mult)
+		final_pay = int(final_pay * _approach_mult * _stat_bonus)
 		summary = "Shipped OK!\n+$%d | +%d Clout" % [final_pay, clout_gain]
 	
 	var lbl := Label.new()
