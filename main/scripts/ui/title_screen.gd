@@ -41,6 +41,13 @@ func _on_new_run() -> void:
 	SaveManager.new_game()
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		var overlay := get_node_or_null("CreditsOverlay")
+		if overlay:
+			overlay.queue_free()
+			get_viewport().set_input_as_handled()
+
 func _on_credits() -> void:
 	if has_node("CreditsOverlay"):
 		return
@@ -53,6 +60,11 @@ func _on_credits() -> void:
 	overlay.add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.color = Color(0.04, 0.05, 0.07, 0.94)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	dim.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			overlay.queue_free()
+	)
 
 	var panel := PanelContainer.new()
 	overlay.add_child(panel)
