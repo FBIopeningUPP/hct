@@ -31,6 +31,7 @@ var _ending_shown: bool = false
 @onready var transition_rect: ColorRect = $OverlayLayer/TransitionRect
 
 func _ready() -> void:
+	SaveManager.load_game()
 	GameState.org_level_changed.connect(_on_org_level_changed)
 	_refresh_unlocked_tabs(GameState.org_level)
 	btn_contracts.pressed.connect(_open_contracts)
@@ -47,6 +48,8 @@ func _ready() -> void:
 	ShopManager.room_upgraded.connect(_on_room_upgraded)
 	GameState.stats_changed.connect(_check_ending)
 	YswsManager.ysws_disaster.connect(_on_ysws_disaster)
+	if GameState.week == 1 and GameState.day == 0 and GameState.total_earned == 0:
+		_show_notice("Controls", "WASD / Arrows: Move Banana\nE: interact (Desk / Gappie / Shop)\nSpace: Pause / Resume\n1 / 2 / 3: Speed 1x / 2x / 4x\nEsc: Close Modal")
 
 func _on_org_level_changed(new_level: int, level_name: String) -> void:
 	_refresh_unlocked_tabs(new_level)

@@ -75,7 +75,12 @@ func _make_gappy_row(g: GappyData, is_hire: bool) -> HBoxContainer:
 	var portrait := TextureRect.new()
 	portrait.custom_minimum_size = Vector2(48, 48)
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var path := "res://assets/characters/villagers/portraits/%s/single/%s_neutral.png" % [g.sprite_id, g.sprite_id]
+	var expr := "neutral"
+	match g.get_mood():
+		GappyData.Mood.HAPPY: expr = "happy"
+		GappyData.Mood.TIRED: expr = "sad"
+		GappyData.Mood.BURNT_OUT: expr = "angry"
+	var path := "res://assets/characters/villagers/portraits/%s/single/%s_%s.png" % [g.sprite_id, g.sprite_id, expr]
 	if ResourceLoader.exists(path):
 		portrait.texture = load(path)
 	row.add_child(portrait)

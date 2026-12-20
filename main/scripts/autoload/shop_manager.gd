@@ -52,6 +52,46 @@ const CATALOG: Array[Dictionary] = [
 		"desc": "Big energy buffs, random chaos incidents",
 		"tex": "res://assets/environment/office_furniture/Vending-Machine.png",
 	},
+	{
+		"id": "boss_desk",
+		"name": "Boss Deck",
+		"category": "Productivity",
+		"cost": 350,
+		"desc": "+20% contract & task speed",
+		"tex": "res://assets/environment/office_furniture/Boss-Desk.png",
+	},
+	{
+		"id": "bookshelf",
+		"name": "Tall Bookshelf",
+		"category": "Creativity",
+		"cost": 180,
+		"desc": "Inspires gappes with reference docs",
+		"tex": "res://assets/environment/office_furniture/Tall-Bookshelf.png",
+	},
+	{
+		"id": "water_dispenser",
+		"name": "Water Dispenser",
+		"category": "Mood",
+		"cost": 140,
+		"desc": "Counters 'Hates Water' boosts morale",
+		"tex": "res://assets/environment/office_furniture/Water-Dispenser.png",
+	},
+	{
+		"id": "whiteboard",
+		"name": "Whiteboard",
+		"category": "Creativity",
+		"cost": 160,
+		"desc": "Unlocks extra Good Idea events",
+		"tex": "res://assets/environment/office_furniture/Board.png",
+	},
+	{
+		"id": "blackboard",
+		"name": "BlackBoard",
+		"category": "Creativity",
+		"cost": 160,
+		"desc": "Great for ysws BrainStorm",
+		"tex": "res://assets/characters/villagers/props/blackboard.png",
+	},
 ]
 
 var owned_furniture: Array[Dictionary] = []

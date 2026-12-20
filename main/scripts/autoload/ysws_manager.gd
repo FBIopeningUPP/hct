@@ -101,6 +101,13 @@ func _on_week_ended(_finished_week: int) -> void:
 		var clout_bonus := ysws.ships * 3 + 15
 		GameState.clout += clout_bonus
 		ysws_shipped.emit(ysws, clout_bonus)
+		if ysws.ships > 0:
+			var top_shipper := GappyData.new()
+			top_shipper.generate_from_name("shipped%d" % randi_range(100, 999))
+			top_shipper.sprite_id = RosterManager.SPRITE_POOL.pick_random()
+			top_shipper.layer = GappyData.Layer.CONTRIBUTOR
+			RosterManager.hire_pool.append(top_shipper)
+			RosterManager.roster_changed.emit()
 	
 	if not finished.is_empty():
 		ysws_updated.emit()

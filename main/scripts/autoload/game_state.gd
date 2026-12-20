@@ -116,3 +116,13 @@ func _check_level_ups() -> void:
 		org_level = 3
 	elif org_level == 3 and cash >= 100000:
 		org_level = 4
+	elif org_level == 4 and clout >= 150:
+		org_level = 5
+	elif org_level == 5 and clout >= 250:
+		org_level = 6
+	elif org_level == 6 and clout >= 400:
+		org_level = 7
+	elif org_level == 7 and clout >= 700:
+		org_level = 8
+	elif org_level == 8 and clout >= 1000:
+		org_level = 9

@@ -6,7 +6,13 @@ signal payroll_resolved(paid: bool, amount: int)
 const DESK_SETUP_COST: int = 150
 const WEEKLY_PAYROLL_PER_GAPPIE: int = 200
 const SPRITE_POOL: Array[String] = [
-	"bookish_teen", "barista", "florist", "bakers_apprentice", "doctor", "gardener_granny"
+	"bakers_apprentice", "barber", "barista", "bookish_teen", "cat_lady",
+	"doctor", "florist", "gardener_granny", "grandma", "grandpa",
+	"guitar_teen", "ice_cream_vendor", "inventor", "jogger", "librarian_kid",
+	"mayors_assistant", "mechanic", "nurse", "painter", "photographer",
+	"postman", "potter", "ranger", "retired_sailor", "street_magician",
+	"street_sweeper", "teacher", "toddler", "town_elder", "twin_boy",
+	"twin_girl",
 ]
 const SAMPLE_NAMES: Array[String] = [
 	"ZACH", "JULIA", "KIRA", "DEVON", "MAYA", "ORION", "PRIYA", "NOAH", "SAGE", "LEO"

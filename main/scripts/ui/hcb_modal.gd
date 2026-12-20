@@ -121,6 +121,13 @@ func _build_receipts(list: VBoxContainer) -> void:
 			_refresh()
 		)
 		row.add_child(btn)
+		var btn_skip := Button.new()
+		btn_skip.text = "Tag Later"
+		btn_skip.pressed.connect(func():
+			if HcbManager.pending_receipts.size() > 1:
+				HcbManager.pending_receipts.append(HcbManager.pending_receipts.pop_front())
+			_refresh()
+		)
 	list.add_child(row)
 
 func _close() -> void:
