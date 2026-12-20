@@ -67,8 +67,21 @@ func _refresh_unlocked_tabs(level: int) -> void:
 	btn_ysws.visible = level >= 4
 	btn_events.visible = level >= 4
 
+func _modal_open() -> bool:
+	for child in overlay_layer.get_children():
+		if child != transition_rect:
+			return true
+	return false
+
+func _top_modal() -> Node:
+	for i in range(overlay_layer.get_child_count() - 1, -1, -1):
+		var child := overlay_layer.get_child(i)
+		if child != transition_rect:
+			return child
+	return null
+
 func _open_contracts() -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	overlay_layer.add_child(CONTRACT_MODAL.instantiate())
 	SfxManager.play_click()
@@ -88,7 +101,7 @@ func _show_notice(title_text: String, body_text: String) -> void:
 	modal.setup(title_text, body_text)
 
 func _open_roster(hire_tab: bool) -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	var modal := ROSTER_MODAL.instantiate()
 	overlay_layer.add_child(modal)
@@ -96,25 +109,25 @@ func _open_roster(hire_tab: bool) -> void:
 	SfxManager.play_click()
 
 func _open_shop() -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	overlay_layer.add_child(SHOP_MODAL.instantiate())
 	SfxManager.play_click() 
 
 func _open_hcb() -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	overlay_layer.add_child(HCB_MODAL.instantiate())
 	SfxManager.play_click()
 
 func _open_ysws() -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	overlay_layer.add_child(YSWS_MODAL.instantiate())
 	SfxManager.play_click()
 
 func _open_info_modal(mode: String) -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	var modal := INFO_LIST_MODAL.instantiate()
 	overlay_layer.add_child(modal)
@@ -122,7 +135,7 @@ func _open_info_modal(mode: String) -> void:
 	SfxManager.play_click()
 
 func _on_fraud_reported(_sub: Dictionary) -> void:
-	if overlay_layer.get_child_count() > 0:
+	if _modal_open():
 		return
 	overlay_layer.add_child(FRAUD_MODAL.instantiate())
 
@@ -176,7 +189,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameState.set_speed(GameState.Speed.FAST)
 	elif event.keycode == KEY_3:
 		GameState.set_speed(GameState.Speed.ULTRA)
-	elif event.keycode == KEY_E and overlay_layer.get_child_count() == 0:
+	elif event.keycode == KEY_E and not _modal_open():
 		var room := room_viewport.get_child(0)
 		var banana := room.find_child("Banana", true, false) as Node2D
 		if banana == null:
@@ -191,9 +204,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				_open_roster(false)
 				return
 		_open_shop()
-	elif event.keycode == KEY_ESCAPE and overlay_layer.get_child_count() > 0:
-		var top := overlay_layer.get_child(overlay_layer.get_child_count() - 1)
-		if top.has_method("_close"):
+	elif event.keycode == KEY_ESCAPE and _modal_open():
+		var top := _top_modal()
+		if top and top.has_method("_close"):
 			top._close()
 	elif event.keycode == KEY_M:
 		SfxManager.toggle_mute()
